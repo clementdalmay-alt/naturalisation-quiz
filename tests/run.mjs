@@ -245,6 +245,86 @@ verifier(await page.isVisible('#question'), 'entraînement possible sans réseau
 await contexte.setOffline(false);
 await contexte.close();
 
+/* ---------- 5b. Examen blanc ---------- */
+{
+  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  await ctx.clock.install({ time: new Date('2026-12-13T10:00:00') });
+  const { page: p, erreurs: errs } = await ouvrir(ctx, 11);
+  // Calculs du seuil et des durées
+  const calc = await p.evaluate(() => [seuil(40), estReussi(31, 40), estReussi(32, 40), seuil(11), formatDuree(65 * 60000), formatDuree(12 * 60000), formatMinuteur(45 * 60000)]);
+  verifier(calc[0] === 32, 'seuil sur 40 = 32');
+  verifier(calc[1] === false && calc[2] === true, '31/40 échoue, 32/40 réussit');
+  verifier(calc[3] === 9, "seuil réduit à l'examen de 11 questions TEST = 9");
+  verifier(calc[4] === '1 h 05' && calc[5] === '12 min', 'durées au format « 12 min » / « 1 h 05 »');
+  verifier(calc[6] === '45:00', 'minuteur de départ 45:00');
+  const qcmTest = test.questions.filter(q => q.type === 'qcm');
+  async function passerExamen(nbJustes, { passerPremiere = false } = {}) {
+    await p.tap('#carte-examen');
+    await p.waitForSelector('#ecran-examen');
+    verifier((await p.textContent('#compteur')).trim() === textes['examen.entete'].replace('{n}', 1).replace('{total}', qcmTest.length), "compteur d'examen au départ");
+    let premiere = null; const vues = []; let justes = 0; const ratees = [];
+    if (passerPremiere) { premiere = await p.getAttribute('#question', 'data-id'); await p.tap('#bouton-passer'); }
+    for (let i = 0; i < qcmTest.length; i++) {
+      await p.waitForSelector('#question');
+      const q = parId[await p.getAttribute('#question', 'data-id')];
+      vues.push(q.id);
+      if (i === 0) { await audit(p, "question d'examen"); await p.screenshot({ path: join(CAPTURES, '6-examen.png') }); }
+      const textesChoix = await p.$$eval('.choix > span:first-child', l => l.map(e => e.textContent));
+      const posJuste = textesChoix.indexOf(q.choix[q.bonne]);
+      const juste = justes < nbJustes;
+      await p.tap(`.choix[data-pos="${juste ? posJuste : (posJuste + 1) % 4}"]`);
+      verifier((await p.$$('.choix.juste, .choix.faux, #explication')).length === 0, "aucune correction pendant l'examen");
+      await p.tap('#bouton-valider');
+      if (juste) justes++; else ratees.push(q.id);
+    }
+    await p.waitForSelector('#ecran-resultat');
+    if (passerPremiere) verifier(vues[vues.length - 1] === premiere, 'une question passée revient à la fin');
+    verifier(new Set(vues).size === qcmTest.length, "chaque question d'examen posée une fois");
+    return ratees;
+  }
+  const ratees1 = await passerExamen(9, { passerPremiere: true });
+  verifier((await p.textContent('#score')).trim() === textes['resultat.reussi'].replace('{bonnes}', 9).replace('{total}', 11), 'examen réussi à 9 / 11 (seuil 9)');
+  verifier(await p.isVisible('#verdict.reussi'), 'verdict réussi en vert');
+  const sommeParties = await p.$$eval('.ligne-score .valeur', l => l.map(e => +e.textContent.split('/')[1]).reduce((a, b) => a + b, 0));
+  verifier(sommeParties === 11, 'les scores par partie totalisent 11 questions');
+  await audit(p, "résultat d'examen réussi");
+  await p.screenshot({ path: join(CAPTURES, '7-resultat-reussi.png') });
+  await p.tap('#bouton-erreurs');
+  verifier((await p.$$('.fiche-erreur')).length === 2, 'Mes erreurs : 2 fiches');
+  await audit(p, 'mes erreurs', { defilementPermis: true });
+  await p.screenshot({ path: join(CAPTURES, '8-erreurs.png') });
+  await p.tap('#bouton-retour'); await p.tap('#bouton-accueil');
+  const prog = await p.evaluate(() => JSON.parse(localStorage.getItem('natq.progression')));
+  verifier(ratees1.every(id => prog.ratees.includes(id)), "erreurs d'examen ajoutées à « À revoir »");
+  verifier(prog.series.some(x => x.mode === 'examen' && x.bonnes === 9 && x.total === 11), 'examen enregistré dans la progression');
+  await passerExamen(8);
+  verifier((await p.textContent('#score')).trim() === textes['resultat.echoue'].replace('{bonnes}', 8).replace('{total}', 11), 'examen échoué à 8 / 11');
+  verifier(await p.isVisible('#verdict.echoue'), 'verdict échoué en rouge, avec icône et mot');
+  await audit(p, "résultat d'examen échoué");
+  await p.tap('#bouton-accueil');
+  // Quitter : confirmation propre à l'appli
+  await p.tap('#carte-examen'); await p.tap('#bouton-quitter');
+  verifier(await p.isVisible('#bouton-continuer'), 'Quitter demande confirmation');
+  await audit(p, "confirmation de sortie d'examen");
+  await p.tap('#bouton-continuer');
+  verifier(await p.isVisible('#ecran-examen'), "Continuer garde l'examen");
+  await p.tap('#bouton-quitter'); await p.tap('#bouton-confirmer-quitter');
+  verifier(await p.isVisible('#ecran-accueil'), "Quitter revient à l'accueil");
+  // Minuteur : orange sous 5 min, fin automatique à 45 min
+  await p.tap('#carte-examen');
+  await ctx.clock.runFor('40:01');
+  verifier(await p.isVisible('#minuteur.alerte'), 'minuteur orange sous 5 min');
+  verifier((await p.textContent('#minuteur')).trim() === '4:59', 'minuteur à 4:59');
+  await audit(p, 'examen, minuteur orange');
+  await ctx.clock.runFor('05:00');
+  await p.waitForSelector('#ecran-resultat');
+  verifier((await p.textContent('#temps-ecoule')).includes('11'), 'temps écoulé : 11 questions sans réponse');
+  verifier((await p.textContent('#score')).includes('0 / 11'), 'temps écoulé sans réponse : 0 / 11');
+  await audit(p, 'résultat temps écoulé');
+  verifier(errs.length === 0, `examen : erreurs ${errs.join(' | ')}`);
+  await ctx.close();
+}
+
 /* ---------- 6. Codes de test ---------- */
 const codesApp = [...code.matchAll(/'(T-[A-Z0-9]+-[A-Z0-9]+-\d{3})'/g)].map(m => m[1]).filter((c, i, l) => l.indexOf(c) === i);
 verifier(codesApp.length >= 5, 'au moins 5 codes de test');

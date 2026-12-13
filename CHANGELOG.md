@@ -2,6 +2,13 @@
 
 Versions publiées de l'appli, la plus récente en haut.
 
+## 1.1 · 13/12/2026
+
+- Lot 3 : examen blanc (40 questions, ou toutes les questions TEST en mode test ; 45 min ; réussi à 32/40, seuil proportionnel), minuteur orange sous 5 min, fin automatique, ⏩ Passer (la question revient à la fin), sortie confirmée dans l'appli, résultat vert ou rouge avec icône et mot, score par partie, « Mes erreurs », erreurs ajoutées à « À revoir ».
+- L'Examen blanc redevient le bouton bleu de l'accueil (comme sur la planche).
+- Codes de test : T-EXAMEN-SEUIL-032, T-EXAMEN-ECHEC-031, T-EXAMEN-TEMPS-045, T-EXAMEN-ORANGE-005.
+- Tests : 979 vérifications au vert.
+
 ## 1.0 · 13/12/2026
 
 - Lot 2 : entraînement par partie (5 parties, dernier score par partie), « Tout mélanger », retour vers la liste des parties.

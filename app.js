@@ -2,10 +2,14 @@
    Aucun texte en dur : tous les textes viennent de contenus/fr.json (clé → texte). */
 'use strict';
 
-const VERSION = '1.0';
+const VERSION = '1.1';
 const DATE_VERSION = '13/12/2026';
 const CLE_PROGRESSION = 'natq.progression';
 const TAILLE_SERIE = 10;
+const TAILLE_EXAMEN = 40;
+const SEUIL_EXAMEN = 32;               // sur 40
+const DUREE_EXAMEN = 45 * 60 * 1000;   // 45 min
+const ALERTE_TEMPS = 5 * 60 * 1000;    // minuteur en orange sous 5 min
 
 let T = {};             // textes
 let SOURCES = {};       // édition du livret, date de la liste
@@ -143,6 +147,158 @@ function suivante() {
   etat.ecran = 'fin'; afficher();
 }
 
+/* ---------- examen blanc ---------- */
+let minuteur = null;
+function tailleExamen() { return Math.min(TAILLE_EXAMEN, questionsQcm().length); }
+function seuil(total) { return Math.ceil(total * SEUIL_EXAMEN / TAILLE_EXAMEN); }
+function estReussi(bonnes, total) { return total > 0 && bonnes >= seuil(total); }
+function formatDuree(ms) {
+  const min = Math.max(0, Math.round(ms / 60000));
+  if (min < 60) return min + ' min';
+  return Math.floor(min / 60) + ' h ' + String(min % 60).padStart(2, '0');
+}
+function formatMinuteur(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function demarrerExamen(debut, fin) {
+  const items = melanger(questionsQcm()).slice(0, tailleExamen()).map(q => ({ q, ordre: melanger(q.choix.map((_, i) => i)), reponse: null }));
+  const d = typeof debut === 'number' ? debut : Date.now();
+  etat = { ecran: 'examen', examen: { items, file: items.map((_, i) => i), pos: 0, choisi: null, debut: d, fin: typeof fin === 'number' ? fin : d + DUREE_EXAMEN, quitter: false } };
+  lancerMinuteur();
+  afficher();
+}
+function lancerMinuteur() {
+  arreterMinuteur();
+  minuteur = setInterval(() => {
+    if (etat.ecran !== 'examen') { arreterMinuteur(); return; }
+    const reste = etat.examen.fin - Date.now();
+    if (reste <= 0) { terminerExamen(); return; }
+    const m = document.getElementById('minuteur');
+    if (m) { m.lastChild.textContent = formatMinuteur(reste); m.classList.toggle('alerte', reste <= ALERTE_TEMPS); }
+  }, 250);
+}
+function arreterMinuteur() { if (minuteur) clearInterval(minuteur); minuteur = null; }
+function repondreExamen(passer) {
+  const ex = etat.examen; const idx = ex.file[ex.pos];
+  if (passer) ex.file.push(idx);
+  else { if (ex.choisi === null) return; ex.items[idx].reponse = ex.choisi; }
+  ex.pos++; ex.choisi = null;
+  if (ex.items.every(it => it.reponse !== null)) { terminerExamen(); return; }
+  while (ex.pos < ex.file.length && ex.items[ex.file[ex.pos]].reponse !== null) ex.pos++;
+  afficher();
+}
+function terminerExamen() {
+  arreterMinuteur();
+  const ex = etat.examen;
+  const maintenant = Math.min(Date.now(), ex.fin);
+  const parParties = {}; const erreurs = []; let bonnes = 0;
+  for (const it of ex.items) {
+    const n = String(it.q.partie);
+    parParties[n] = parParties[n] || { bonnes: 0, total: 0 };
+    parParties[n].total++;
+    const juste = it.reponse !== null && it.ordre[it.reponse] === it.q.bonne;
+    if (juste) { bonnes++; parParties[n].bonnes++; }
+    else erreurs.push({ id: it.q.id, reponse: it.reponse === null ? null : it.ordre[it.reponse] });
+  }
+  const resultat = { bonnes, total: ex.items.length, seuil: seuil(ex.items.length), parParties, duree: maintenant - ex.debut,
+    sansReponse: ex.items.filter(it => it.reponse === null).length, erreurs };
+  const p = lireProgression();
+  for (const [n, v] of Object.entries(parParties)) {
+    p.parties[n] = p.parties[n] || { bonnes: 0, total: 0 };
+    p.parties[n].bonnes += v.bonnes; p.parties[n].total += v.total;
+  }
+  for (const e of erreurs) if (!p.ratees.includes(e.id)) p.ratees.push(e.id);
+  p.series.push({ date: new Date().toISOString(), mode: 'examen', bonnes, total: resultat.total, duree: resultat.duree });
+  p.series = p.series.slice(-50);
+  ecrireProgression(p);
+  etat = { ecran: 'resultat', resultat };
+  afficher();
+}
+function ecranExamen() {
+  const ex = etat.examen; const idx = ex.file[ex.pos]; const item = ex.items[idx]; const q = item.q;
+  const repondues = ex.items.filter(it => it.reponse !== null).length;
+  const reste = ex.fin - Date.now();
+  const choix = item.ordre.map((iChoix, pos) => el('button', {
+    class: 'choix', 'data-pos': String(pos), 'aria-pressed': pos === ex.choisi ? 'true' : 'false',
+    onclick: () => { ex.choisi = pos; afficher(); }
+  }, [el('span', {}, q.choix[iChoix])]));
+  const barre = ex.quitter
+    ? el('div', { class: 'barre confirmation' }, [
+        el('span', { class: 'aide' }, t('examen.quitter.question')),
+        el('button', { class: 'bouton secondaire', id: 'bouton-continuer', onclick: () => { ex.quitter = false; afficher(); } }, t('bouton.continuer')),
+        el('button', { class: 'bouton principal', id: 'bouton-confirmer-quitter', onclick: () => { arreterMinuteur(); aller('accueil'); } }, t('bouton.quitter'))
+      ])
+    : el('div', { class: 'barre' }, [
+        el('button', { class: 'bouton secondaire', id: 'bouton-quitter', onclick: () => { ex.quitter = true; afficher(); } }, t('bouton.quitter')),
+        el('span', { class: 'groupe' }, [
+          el('button', { class: 'bouton secondaire carre', id: 'bouton-passer', 'aria-label': t('bouton.passer'), onclick: () => repondreExamen(true) }, icone(['M5 6l6 6-6 6', 'M13 6l6 6-6 6'], '#000091', 22)),
+          el('button', { class: 'bouton principal', id: 'bouton-valider', disabled: ex.choisi === null, onclick: () => repondreExamen(false) }, t('bouton.valider'))
+        ])
+      ]);
+  return el('div', { class: 'ecran', id: 'ecran-examen' }, [
+    el('main', { class: 'contenu' }, [
+      el('div', { class: 'entete' }, [
+        el('div', { class: 'ligne' }, [
+          el('span', { id: 'compteur' }, t('examen.entete', { n: Math.min(repondues + 1, ex.items.length), total: ex.items.length })),
+          el('span', { class: 'minuteur' + (reste <= ALERTE_TEMPS ? ' alerte' : ''), id: 'minuteur' }, [icone(['M12 9v4l2 2', 'M9 2h6', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z'], 'currentColor', 16), formatMinuteur(reste)])
+        ]),
+        el('div', { class: 'jauge', 'aria-hidden': 'true' }, el('div', { style: 'width:' + Math.round(100 * repondues / ex.items.length) + '%' }))
+      ]),
+      el('p', { class: 'question', id: 'question', 'data-id': q.id }, q.question),
+      ...choix,
+      el('p', { class: 'aide' }, t('examen.aide'))
+    ]),
+    barre
+  ]);
+}
+function ecranResultat() {
+  const r = etat.resultat; const ok = estReussi(r.bonnes, r.total);
+  const lignes = [1, 2, 3, 4, 5].filter(n => r.parParties[String(n)]).map(n => {
+    const v = r.parParties[String(n)];
+    return el('div', { class: 'ligne-score' }, [el('span', {}, t('partie.' + n)), el('span', { class: 'valeur' }, t('fin.score', { bonnes: v.bonnes, total: v.total }))]);
+  });
+  const nbErreurs = r.erreurs.length;
+  return el('div', { class: 'ecran', id: 'ecran-resultat' }, [
+    el('main', { class: 'contenu' }, [
+      el('div', { class: 'resultat ' + (ok ? 'reussi' : 'echoue'), id: 'verdict' }, [
+        icone(ok ? ['M7 12l3.5 3.5L17 9'] : ['M8 8l8 8', 'M16 8l-8 8'], ok ? '#18753C' : '#C9000D', 36),
+        el('span', { class: 'texte' }, [
+          el('span', { class: 'score', id: 'score' }, ok ? t('resultat.reussi', { bonnes: r.bonnes, total: r.total }) : t('resultat.echoue', { bonnes: r.bonnes, total: r.total })),
+          el('span', { class: 'detail' }, (ok ? t('resultat.seuilReussi', { seuil: r.seuil }) : t('resultat.seuilEchoue', { seuil: r.seuil })) + ' ' + t('resultat.duree', { duree: formatDuree(r.duree) }))
+        ])
+      ]),
+      r.sansReponse ? el('p', { class: 'aide', id: 'temps-ecoule' }, r.sansReponse === 1 ? t('resultat.sansReponse.une') : t('resultat.sansReponse.plusieurs', { n: r.sansReponse })) : null,
+      el('div', { class: 'box' }, [el('span', { class: 'titre-box' }, t('resultat.parPartie')), ...lignes]),
+      el('p', { class: 'aide', id: 'message-ratees' }, nbErreurs === 0 ? t('fin.aucuneRatee') : nbErreurs === 1 ? t('fin.ratees.une') : t('fin.ratees.plusieurs', { n: nbErreurs }))
+    ]),
+    el('div', { class: 'barre' }, [
+      el('button', { class: 'bouton secondaire', id: 'bouton-erreurs', disabled: nbErreurs === 0, onclick: () => { etat.ecran = 'erreurs'; afficher(); } }, t('bouton.revoirErreurs')),
+      el('button', { class: 'bouton principal', id: 'bouton-accueil', onclick: () => aller('accueil') }, t('bouton.accueil'))
+    ])
+  ]);
+}
+function ecranErreurs() {
+  const r = etat.resultat;
+  const parIdQ = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+  const fiches = r.erreurs.map(e => {
+    const q = parIdQ[e.id]; if (!q) return null;
+    return el('div', { class: 'explication fiche-erreur' }, [
+      el('p', { class: 'question-courte' }, q.question),
+      el('p', { class: 'marque faux' }, [icone(ICONE_FAUX, '#C9000D', 16), e.reponse === null ? t('erreurs.sansReponse') : t('erreurs.taReponse', { reponse: q.choix[e.reponse] })]),
+      el('p', { class: 'marque juste' }, [icone(ICONE_JUSTE, '#18753C', 16), t('erreurs.bonne', { reponse: q.choix[q.bonne] })]),
+      el('p', { class: 'aide' }, t('correction.source', { source: texteSource(q.source) }))
+    ]);
+  });
+  return el('div', { class: 'ecran', id: 'ecran-erreurs' }, [
+    el('main', { class: 'contenu' }, [el('h1', {}, t('erreurs.titre')), ...fiches]),
+    el('div', { class: 'barre' }, [
+      el('button', { class: 'bouton secondaire', id: 'bouton-retour', onclick: () => { etat.ecran = 'resultat'; afficher(); } }, t('bouton.retour')),
+      el('span')
+    ])
+  ]);
+}
+
 /* ---------- écrans ---------- */
 function carte(opts) {
   const droite = opts.pastille
@@ -159,8 +315,9 @@ function ecranAccueil() {
     el('main', { class: 'contenu' }, [
       el('div', {}, [el('h1', {}, t('accueil.titre')), el('p', { class: 'aide' }, t('accueil.sousTitre'))]),
       MODE_TEST ? el('p', { class: 'bandeau', id: 'bandeau-test' }, t('accueil.modeTest')) : null,
-      carte({ id: 'carte-examen', titre: t('accueil.examen.titre'), detail: t('accueil.examen.detail'), desactive: true, pastille: t('accueil.bientot'), neutre: true }),
-      carte({ id: 'carte-entrainement', principale: true, titre: t('accueil.entrainement.titre'), detail: t('accueil.entrainement.detail'), action: () => aller('parties') }),
+      carte({ id: 'carte-examen', principale: true, titre: t('accueil.examen.titre'),
+        detail: MODE_TEST ? t('accueil.examen.detailTest', { n: tailleExamen() }) : t('accueil.examen.detail'), desactive: tailleExamen() === 0, action: demarrerExamen }),
+      carte({ id: 'carte-entrainement', titre: t('accueil.entrainement.titre'), detail: t('accueil.entrainement.detail'), action: () => aller('parties') }),
       carte({ id: 'carte-entretien', titre: t('accueil.entretien.titre'), detail: t('accueil.entretien.detail'), desactive: true, pastille: t('accueil.bientot'), neutre: true }),
       carte({ id: 'carte-revoir', titre: t('accueil.revoir.titre'), detail: nbRatees ? t('accueil.revoir.detail') : t('accueil.revoir.vide'),
         desactive: nbRatees === 0, pastille: nbRatees ? String(nbRatees) : null, action: () => demarrer('revoir') }),
@@ -172,7 +329,7 @@ function ecranAccueil() {
     ])
   ]);
 }
-function aller(ecran) { etat = { ecran, serie: null }; afficher(); }
+function aller(ecran) { arreterMinuteur(); etat = { ecran, serie: null }; afficher(); }
 function ecranParties() {
   const p = lireProgression();
   const cartes = [1, 2, 3, 4, 5].map(n => {
@@ -264,7 +421,7 @@ function ecranMessage(texte) {
 }
 function afficher() {
   const app = document.getElementById('app');
-  const ecrans = { question: ecranQuestion, fin: ecranFin, parties: ecranParties, accueil: ecranAccueil };
+  const ecrans = { question: ecranQuestion, fin: ecranFin, parties: ecranParties, accueil: ecranAccueil, examen: ecranExamen, resultat: ecranResultat, erreurs: ecranErreurs };
   const vue = (ecrans[etat.ecran] || ecranAccueil)();
   app.replaceChildren(vue);
   if (codeActif) app.setAttribute('data-code', codeActif);
@@ -284,11 +441,25 @@ const CODES = {
     etat = { ecran: 'question', serie: { mode: 'partie', partie: 1, items: [{ q, ordre: [1, 0, 2, 3] }], i: 0, choisi: 0, valide: false, bonnes: 0, ratees: [] } };
     valider();
   } },
+  'T-EXAMEN-SEUIL-032': { graine: 32, progression: () => progressionVide(), ouvrir: () => resultatTest(32, 40) },
+  'T-EXAMEN-ECHEC-031': { graine: 31, progression: () => progressionVide(), ouvrir: () => resultatTest(31, 40) },
+  'T-EXAMEN-TEMPS-045': { graine: 45, progression: () => progressionVide(), ouvrir: () => { const d = Date.now() - DUREE_EXAMEN; demarrerExamen(d, d + DUREE_EXAMEN); terminerExamen(); } },
+  'T-EXAMEN-ORANGE-005': { graine: 5, progression: () => progressionVide(), ouvrir: () => { const fin = Date.now() + ALERTE_TEMPS - 1000; demarrerExamen(fin - DUREE_EXAMEN, fin); } },
   'T-FIN-ZERO-002': { graine: 2, progression: () => progressionVide(), ouvrir: () => {
     etat = { ecran: 'fin', serie: { mode: 'partie', partie: 2, items: QUESTIONS.filter(q => q.partie === 2).map(q => ({ q, ordre: [0, 1, 2, 3] })), i: 2, choisi: null, valide: true, bonnes: 0, ratees: ['T04', 'T05', 'T06'] } };
     afficher();
   } }
 };
+// Résultat d'examen fictif sur 40 (les 12 questions TEST ne suffisent pas à un vrai examen de 40)
+function resultatTest(bonnes, total) {
+  const qcm = QUESTIONS.filter(q => q.type === 'qcm');
+  const parParties = { '1': { bonnes: 0, total: 8 }, '2': { bonnes: 0, total: 8 }, '3': { bonnes: 0, total: 8 }, '4': { bonnes: 0, total: 8 }, '5': { bonnes: 0, total: 8 } };
+  let reste = bonnes;
+  for (const n of ['1', '2', '3', '4', '5']) { const b = Math.min(8, reste); parParties[n].bonnes = b; reste -= b; }
+  const erreurs = qcm.slice(0, Math.min(total - bonnes, qcm.length)).map(q => ({ id: q.id, reponse: (q.bonne + 1) % 4 }));
+  etat = { ecran: 'resultat', resultat: { bonnes, total, seuil: seuil(total), parParties, duree: 38 * 60000, sansReponse: 0, erreurs } };
+  afficher();
+}
 function normaliserCode(c) {
   return String(c || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-|-$/g, '')
     .split('-').map(m => m.length > 3 && m.endsWith('S') ? m.slice(0, -1) : m).join('-').replace(/^(?!T-)/, 'T-');
