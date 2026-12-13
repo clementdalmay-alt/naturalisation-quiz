@@ -22,6 +22,7 @@ const test = json('donnees/questions-test.json');
 const code = readFileSync(join(RACINE, 'app.js'), 'utf8');
 const clesUtilisees = new Set([...code.matchAll(/\bt\('([^']+)'\s*[,)]/g)].map(m => m[1]));
 for (const n of [1, 2, 3, 4, 5]) clesUtilisees.add('partie.' + n);
+for (const m of code.matchAll(/'(T-[A-Z0-9]+-[A-Z0-9]+-\d{3})'/g)) clesUtilisees.add('codes.desc.' + m[1]);
 for (const cle of clesUtilisees) verifier(cle in textes, `clé de texte absente de contenus/fr.json : ${cle}`);
 for (const cle of Object.keys(textes)) if (!cle.startsWith('_')) verifier(clesUtilisees.has(cle), `clé inutilisée dans contenus/fr.json : ${cle}`);
 // Aucun texte français en dur dans le code affiché (hors message d'erreur de secours, faute de textes)
@@ -94,7 +95,8 @@ async function audit(page, nom, { defilementPermis = false } = {}) {
       }
       if (e.matches('button, a') && (r.height < 44 || r.width < 44)) cibles.push(`${e.textContent.trim().slice(0, 20)} ${Math.round(r.width)}×${Math.round(r.height)}`);
     }
-    const contenu = document.querySelector('.contenu'), barre = document.querySelector('.barre');
+    const racine = document.querySelector('#panneau-codes') || document;
+    const contenu = racine.querySelector('.contenu, .panneau-contenu'), barre = racine.querySelector('.barre');
     const chevauchements = [];
     if (contenu) {
       const enfants = [...contenu.children].map(e => [e, e.getBoundingClientRect()]);
@@ -140,6 +142,10 @@ await audit(page, 'accueil');
 await page.screenshot({ path: join(CAPTURES, '1-accueil.png') });
 
 await page.tap('#carte-entrainement');
+await page.waitForSelector('#ecran-parties');
+await audit(page, 'parties');
+await page.screenshot({ path: join(CAPTURES, '1b-parties.png') });
+await page.tap('#bouton-melanger');
 let attenduBonnes = 0, attenduRatees = [], ordre = [];
 for (let i = 0; i < 10; i++) {
   await page.waitForSelector('#question');
@@ -195,11 +201,31 @@ await page.waitForSelector('#ecran-fin');
 verifier(await page.isDisabled('#bouton-recommencer'), 'Recommencer désactivé quand il ne reste rien à revoir');
 await page.tap('#bouton-accueil');
 verifier(await page.isDisabled('#carte-revoir'), 'À revoir vide après avoir tout corrigé (état « Rien à revoir »)');
+// Entraînement par partie : partie 2, tout faux
+await page.tap('#carte-entrainement');
+const partie2 = test.questions.filter(q => q.partie === 2 && q.type === 'qcm').map(q => q.id);
+verifier((await page.textContent('#partie-2 .detail')).trim() === textes['parties.jamais'], 'partie 2 : « Pas encore commencée »');
+await page.tap('#partie-2');
+for (let i = 0; i < partie2.length; i++) {
+  await page.waitForSelector('#question');
+  const q = parId[await page.getAttribute('#question', 'data-id')];
+  verifier(q.partie === 2, `série de la partie 2 : question ${q.id} de la partie 2`);
+  const textesChoix = await page.$$eval('.choix > span:first-child', l => l.map(e => e.textContent));
+  await page.tap(`.choix[data-pos="${(textesChoix.indexOf(q.choix[q.bonne]) + 1) % 4}"]`);
+  await page.tap('#bouton-valider'); await page.tap('#bouton-suivante');
+}
+await page.waitForSelector('#ecran-fin');
+verifier((await page.textContent('#score')).trim() === `0 / ${partie2.length}`, 'partie 2 : toutes ratées, score 0');
+verifier((await page.textContent('#message-ratees')).includes(String(partie2.length)), 'partie 2 : nombre de ratées annoncé');
+await page.tap('#bouton-accueil'); await page.tap('#carte-entrainement');
+verifier((await page.textContent('#partie-2 .detail')).trim() === textes['parties.derniere'].replace('{bonnes}', 0).replace('{total}', partie2.length), 'partie 2 : dernier score affiché');
+await page.tap('#bouton-retour');
+verifier(await page.isVisible('#ecran-accueil'), 'Retour des parties vers l\'accueil');
 verifier(erreurs.length === 0, `erreurs dans la console : ${erreurs.join(' | ')}`);
 
 // Même graine → même tirage (reproductible)
 const { page: page2 } = await ouvrir(contexte);
-await page2.tap('#carte-entrainement');
+await page2.tap('#carte-entrainement'); await page2.tap('#bouton-melanger');
 const ordre2 = [];
 for (let i = 0; i < 10; i++) {
   await page2.waitForSelector('#question'); ordre2.push(await page2.getAttribute('#question', 'data-id'));
@@ -214,18 +240,58 @@ await page.reload(); await page.waitForSelector('#ecran-accueil');
 await contexte.setOffline(true);
 await page.reload();
 verifier(await page.waitForSelector('#ecran-accueil', { timeout: 5000 }).then(() => true, () => false), 'l\'appli s\'ouvre sans réseau');
-await page.tap('#carte-entrainement');
+await page.tap('#carte-entrainement'); await page.tap('#bouton-melanger');
 verifier(await page.isVisible('#question'), 'entraînement possible sans réseau');
 await contexte.setOffline(false);
 await contexte.close();
 
-/* ---------- 6. Autres tailles d'écran ---------- */
+/* ---------- 6. Codes de test ---------- */
+const codesApp = [...code.matchAll(/'(T-[A-Z0-9]+-[A-Z0-9]+-\d{3})'/g)].map(m => m[1]).filter((c, i, l) => l.indexOf(c) === i);
+verifier(codesApp.length >= 5, 'au moins 5 codes de test');
+for (const c of codesApp) verifier(/^T-[A-Z0-9]+-[A-Z0-9]+-\d{3}$/.test(c), `format du code ${c}`);
+for (const c of codesApp) {
+  const rendus = [];
+  for (let essai = 0; essai < 2; essai++) {
+    const ctx = await navigateur.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+    const p = await ctx.newPage();
+    const errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto(ADRESSE);
+    await p.waitForSelector('#ecran-accueil');
+    await p.evaluate(() => localStorage.setItem('natq.progression', JSON.stringify({ v: 1, ratees: ['VRAIE'], series: [], parties: {} })));
+    await p.goto(ADRESSE + '?code=' + c);
+    await p.waitForSelector('#app[data-code]');
+    await p.waitForTimeout(100);
+    rendus.push(await p.innerText('#app'));
+    verifier(errs.length === 0, `${c} : erreurs ${errs.join(' | ')}`);
+    verifier((await p.evaluate(() => localStorage.getItem('natq.progression'))).includes('VRAIE'), `${c} : la vraie progression n'est pas touchée`);
+    await audit(p, `code ${c}`, { defilementPermis: c.includes('LONG') });
+    if (essai === 0) await p.screenshot({ path: join(CAPTURES, `code-${c}.png`) });
+    await ctx.close();
+  }
+  verifier(rendus[0] === rendus[1], `${c} : deux lancements, même résultat`);
+}
+{
+  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
+  const p = await ctx.newPage();
+  await p.goto(ADRESSE); await p.waitForSelector('#ecran-accueil');
+  verifier(!(await p.isVisible('#panneau-codes')), 'codes cachés par défaut');
+  await p.tap('#version'); await p.tap('#version');
+  verifier(await p.isVisible('#panneau-codes'), 'double tap sur la version : codes visibles');
+  await audit(p, 'panneau des codes', { defilementPermis: true });
+  await p.fill('#saisie-code', 'code inexistant'); await p.tap('#bouton-ouvrir-code');
+  verifier((await p.textContent('#message-code')).trim() === textes['codes.inconnu'], 'code inconnu signalé');
+  await p.fill('#saisie-code', ' t accueils vidé 001 '); await p.tap('#bouton-ouvrir-code');
+  verifier((await p.getAttribute('#app', 'data-code')) === 'T-ACCUEIL-VIDE-001', 'code tolérant (espaces, accents, pluriel, minuscules)');
+  await ctx.close();
+}
+
+/* ---------- 7. Autres tailles d'écran ---------- */
 for (const [l, h] of [[360, 640], [411, 731], [390, 500]]) {
   const ctx = await navigateur.newContext({ viewport: { width: l, height: h }, hasTouch: true, isMobile: true });
   const { page: p } = await ouvrir(ctx, 7);
-  const court = h < 600;
+  const court = h < 664 || l < 390; // la règle « sans défilement » vaut pour 390 × 664 et plus
   await audit(p, `accueil ${l}×${h}`, { defilementPermis: court });
-  await p.tap('#carte-entrainement');
+  await p.tap('#carte-entrainement'); await audit(p, `parties ${l}×${h}`, { defilementPermis: court }); await p.tap('#bouton-melanger');
   await p.waitForSelector('#question');
   await p.tap('.choix[data-pos="0"]'); await p.tap('#bouton-valider');
   await audit(p, `correction ${l}×${h}`, { defilementPermis: true });

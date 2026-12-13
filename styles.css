@@ -52,3 +52,14 @@ h1 { margin: 0; font-size: var(--t-titre); line-height: 30px; color: var(--bleu)
 .compteur { white-space: nowrap; font-weight: 700; color: var(--texte); }
 .bandeau { padding: 8px 12px; border-radius: var(--rayon); background: var(--bleu-fond); font-size: var(--t-aide); }
 @media (prefers-reduced-motion: no-preference) { .jauge > div { transition: width .2s; } }
+.carte .texte { flex: 1; min-width: 0; }
+.numero { flex-shrink: 0; width: 32px; height: 32px; border-radius: 16px; background: var(--bleu); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.carte:disabled .numero { background: var(--aide); }
+.version { display: inline-block; min-height: 44px; min-width: 44px; padding: 12px 8px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.panneau { position: fixed; inset: 0; z-index: 10; background: var(--fond); display: flex; flex-direction: column; max-width: 560px; margin: 0 auto; }
+.panneau-contenu { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.panneau h2 { margin: 0; font-size: var(--t-question); color: var(--bleu); }
+.ligne-code { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--rayon); background: var(--box); text-align: left; cursor: pointer; }
+.ligne-code .code { font-weight: 700; color: var(--bleu); font-size: var(--t-aide); }
+.saisie { display: flex; gap: 8px; }
+.saisie input { flex: 1; min-width: 0; height: var(--bouton); padding: 0 12px; border: 2px solid var(--aide); border-radius: var(--rayon); font: inherit; }
