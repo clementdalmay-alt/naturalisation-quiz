@@ -16,15 +16,22 @@ function verifier(cond, message) {
 const json = p => JSON.parse(readFileSync(join(RACINE, p), 'utf8'));
 
 /* ---------- 1. Données et textes ---------- */
-const textes = json('contenus/fr.json');
+const textesContenus = json('contenus/fr.json');
+const provisoires = json('contenus/provisoire.json');
+const textes = { ...provisoires, ...textesContenus };
+const avertissements = [];
+for (const cle of Object.keys(provisoires)) if (!cle.startsWith('_') && cle in textesContenus) avertissements.push(`clé déjà dans fr.json, à retirer de provisoire.json : ${cle}`);
 const vraies = json('contenus/questions.json');
 const test = json('donnees/questions-test.json');
 const code = readFileSync(join(RACINE, 'app.js'), 'utf8');
 const clesUtilisees = new Set([...code.matchAll(/\bt\('([^']+)'\s*[,)]/g)].map(m => m[1]));
 for (const n of [1, 2, 3, 4, 5]) clesUtilisees.add('partie.' + n);
 for (const m of code.matchAll(/'(T-[A-Z0-9]+-[A-Z0-9]+-\d{3})'/g)) clesUtilisees.add('codes.desc.' + m[1]);
+for (const m of code.matchAll(/erreur: '([^']+)'/g)) clesUtilisees.add(m[1]);
 for (const cle of clesUtilisees) verifier(cle in textes, `clé de texte absente de contenus/fr.json : ${cle}`);
-for (const cle of Object.keys(textes)) if (!cle.startsWith('_')) verifier(clesUtilisees.has(cle), `clé inutilisée dans contenus/fr.json : ${cle}`);
+for (const cle of Object.keys(provisoires)) if (!cle.startsWith('_')) verifier(clesUtilisees.has(cle), `clé inutilisée dans contenus/provisoire.json : ${cle}`);
+// Une clé inutilisée de fr.json n'est pas une erreur du Chantier : son retrait se demande à Contenus (a-traiter.md).
+for (const cle of Object.keys(textesContenus)) if (!cle.startsWith('_') && !clesUtilisees.has(cle)) avertissements.push(`clé de fr.json plus utilisée par le code (retrait à demander à Contenus) : ${cle}`);
 // Aucun texte français en dur dans le code affiché (hors message d'erreur de secours, faute de textes)
 const enDur = [...code.matchAll(/el\([^)]*?,\s*'[A-Za-zÀ-ÿ]{3,}[^']*'\)/g)].map(m => m[0]);
 verifier(enDur.length === 0, `texte en dur dans app.js : ${enDur.join(' | ')}`);
@@ -325,6 +332,108 @@ await contexte.close();
   await ctx.close();
 }
 
+/* ---------- 5c. Entretien, sauvegarde, restauration, vérification ---------- */
+{
+  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, acceptDownloads: true });
+  const { page: p, erreurs: errs } = await ouvrir(ctx, 4);
+  // Entretien
+  verifier(!(await p.isDisabled('#carte-entretien')), "Questions d'entretien actives");
+  await p.tap('#carte-entretien');
+  await p.waitForSelector('#ecran-entretien');
+  const qe = test.questions.find(q => q.type === 'entretien');
+  verifier((await p.getAttribute('#question', 'data-id')) === qe.id, "la question d'entretien est posée");
+  verifier(/vous/i.test(await p.textContent('#question')), "question d'entretien au vouvoiement");
+  verifier(!(await p.isVisible('#conseil')), 'conseil caché au départ');
+  await audit(p, 'entretien');
+  await p.tap('#bouton-conseil');
+  verifier((await p.textContent('#conseil')).includes(qe.conseil), 'conseil affiché');
+  await audit(p, 'entretien, conseil ouvert');
+  await p.screenshot({ path: join(CAPTURES, '9-entretien.png') });
+  await p.tap('#bouton-suivante');
+  verifier(await p.isVisible('#ecran-accueil'), "fin de l'entretien : retour à l'accueil");
+
+  // Pas d'alerte sans progression
+  verifier(!(await p.isVisible('#alerte-sauvegarde')), 'pas de rappel de sauvegarde sans progression');
+  // Une série pour créer une progression
+  await p.tap('#carte-entrainement'); await p.tap('#partie-1');
+  for (let i = 0; i < 3; i++) { await p.waitForSelector('#question'); await p.tap('.choix[data-pos="0"]'); await p.tap('#bouton-valider'); await p.tap('#bouton-suivante'); }
+  await p.tap('#bouton-accueil');
+  verifier(await p.isVisible('#alerte-sauvegarde'), 'rappel de sauvegarde : progression jamais sauvegardée');
+  await audit(p, 'accueil avec rappel de sauvegarde');
+  await p.tap('#alerte-sauvegarde');
+  await p.waitForSelector('#ecran-sauvegarde');
+  verifier((await p.textContent('#derniere-sauvegarde')).includes(textes['sauvegarde.jamais']), 'dernière sauvegarde : Jamais');
+  await audit(p, 'écran de sauvegarde');
+  await p.screenshot({ path: join(CAPTURES, '10-sauvegarde.png') });
+
+  // Sauvegarder : un fichier complet
+  const [telechargement] = await Promise.all([p.waitForEvent('download'), p.tap('#bouton-sauvegarder')]);
+  const chemin = await telechargement.path();
+  const fichier = JSON.parse(readFileSync(chemin, 'utf8'));
+  const progAvant = await p.evaluate(() => JSON.parse(localStorage.getItem('natq.progression')));
+  verifier(fichier.appli === 'naturalisation-quiz' && fichier.format === 1, 'fichier de sauvegarde identifié');
+  verifier(JSON.stringify(fichier.progression) === JSON.stringify(progAvant), 'la sauvegarde contient toute la progression');
+  verifier(/^naturalisation-sauvegarde-\d{4}-\d{2}-\d{2}\.json$/.test(telechargement.suggestedFilename()), 'nom du fichier de sauvegarde');
+  verifier((await p.textContent('#message-sauvegarde')).trim() === textes['sauvegarde.faite'], 'message « Sauvegarde faite »');
+  verifier(!(await p.textContent('#derniere-sauvegarde')).includes(textes['sauvegarde.jamais']), 'date de dernière sauvegarde affichée');
+  await p.tap('#bouton-retour');
+  verifier(!(await p.isVisible('#alerte-sauvegarde')), 'plus de rappel juste après une sauvegarde');
+  await p.tap('#lien-sauvegarde');
+
+  // Restaurer : refus sans rien changer
+  async function restaurerTexte(texte) {
+    await p.setInputFiles('#fichier-restauration', { name: 'f.json', mimeType: 'application/json', buffer: Buffer.from(texte) });
+    await p.waitForSelector('#message-sauvegarde');
+    await p.waitForTimeout(50);
+    return (await p.textContent('#message-sauvegarde')).trim();
+  }
+  const progJson = () => p.evaluate(() => localStorage.getItem('natq.progression'));
+  const etatInitial = await progJson();
+  verifier(await restaurerTexte('{pas du json') === textes['sauvegarde.abime'], 'fichier abîmé refusé');
+  verifier(await restaurerTexte(JSON.stringify({ appli: 'autre-appli', format: 1, progression: progAvant })) === textes['sauvegarde.etranger'], 'fichier étranger refusé');
+  verifier(await restaurerTexte(JSON.stringify({ ...fichier, format: 2 })) === textes['sauvegarde.recent'], 'fichier plus récent refusé');
+  verifier(await restaurerTexte(JSON.stringify({ ...fichier, progression: { v: 1, ratees: 'x', series: [], parties: {} } })) === textes['sauvegarde.abime'], 'progression mal formée refusée');
+  verifier((await progJson()) === etatInitial, 'après 4 refus, la progression est inchangée');
+  await audit(p, 'sauvegarde, message de refus');
+  // Restaurer un fichier valide, puis revenir à avant
+  const autre = { ...fichier, progression: { v: 1, ratees: ['T09'], series: [{ date: '2026-12-01T10:00:00Z', mode: 'partie', bonnes: 1, total: 2 }], parties: { '4': { bonnes: 1, total: 2 } } } };
+  verifier(await restaurerTexte(JSON.stringify(autre)) === textes['sauvegarde.restauree'], 'restauration réussie');
+  verifier(JSON.stringify(JSON.parse(await progJson())) === JSON.stringify(autre.progression), 'progression remplacée en entier');
+  await audit(p, 'sauvegarde après restauration', { defilementPermis: false });
+  await p.tap('#bouton-annuler-restauration');
+  verifier((await progJson()) === etatInitial, 'Revenir à avant rend la progression d\'avant');
+  // Vérifier la base
+  await p.tap('#bouton-verifier');
+  verifier((await p.textContent('#resultat-verification')).includes(textes['verif.ok']), 'Vérifier la base : aucune anomalie');
+  const avantVerif = await progJson();
+  await p.evaluate(() => { const x = JSON.parse(localStorage.getItem('natq.progression')); x.ratees.push('X99'); x.parties['3'] = { bonnes: 4, total: 2 }; localStorage.setItem('natq.progression', JSON.stringify(x)); });
+  const modifiee = await progJson();
+  await p.tap('#bouton-verifier');
+  const texteVerif = await p.textContent('#resultat-verification');
+  verifier(texteVerif.includes('X99') && texteVerif.includes(textes['verif.partie'].replace('{n}', 3)), 'Vérifier la base liste les 2 anomalies');
+  verifier((await progJson()) === modifiee, 'Vérifier la base ne modifie rien');
+  await audit(p, 'vérification avec anomalies', { defilementPermis: true });
+  await p.evaluate(v => localStorage.setItem('natq.progression', v), avantVerif);
+  verifier(errs.length === 0, `sauvegarde : erreurs ${errs.join(' | ')}`);
+  await ctx.close();
+}
+{
+  // Rappel au-delà de 30 jours
+  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 664 } });
+  await ctx.clock.install({ time: new Date('2026-12-13T10:00:00') });
+  const { page: p } = await ouvrir(ctx, 4);
+  await p.evaluate(() => {
+    localStorage.setItem('natq.progression', JSON.stringify({ v: 1, ratees: ['T01'], series: [], parties: {} }));
+    localStorage.setItem('natq.derniereSauvegarde', new Date(Date.now() - 29 * 86400000).toISOString());
+  });
+  await p.reload(); await p.waitForSelector('#ecran-accueil');
+  verifier(!(await p.isVisible('#alerte-sauvegarde')), 'pas de rappel à 29 jours');
+  await p.evaluate(() => localStorage.setItem('natq.derniereSauvegarde', new Date(Date.now() - 31 * 86400000).toISOString()));
+  await p.reload(); await p.waitForSelector('#ecran-accueil');
+  verifier(await p.isVisible('#alerte-sauvegarde'), 'rappel à 31 jours');
+  await ctx.close();
+}
+
 /* ---------- 6. Codes de test ---------- */
 const codesApp = [...code.matchAll(/'(T-[A-Z0-9]+-[A-Z0-9]+-\d{3})'/g)].map(m => m[1]).filter((c, i, l) => l.indexOf(c) === i);
 verifier(codesApp.length >= 5, 'au moins 5 codes de test');
@@ -381,5 +490,6 @@ for (const [l, h] of [[360, 640], [411, 731], [390, 500]]) {
 
 await navigateur.close();
 serveur.close();
+for (const a of avertissements) console.log('AVERTISSEMENT  ' + a);
 console.log(`\n${reussis} vérifications réussies, ${echecs} échec(s).`);
 process.exit(echecs ? 1 : 0);

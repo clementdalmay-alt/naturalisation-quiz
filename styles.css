@@ -27,6 +27,7 @@ h1 { margin: 0; font-size: var(--t-titre); line-height: 30px; color: var(--bleu)
 .pastille.neutre { background: var(--ligne); color: var(--texte); }
 .chevron { flex-shrink: 0; }
 .pied { margin-top: auto; text-align: center; }
+.pied-version { margin: 0; text-align: center; font-size: var(--t-aide); line-height: 20px; color: var(--aide); }
 .bouton { height: var(--bouton); min-width: 44px; padding: 0 22px; border-radius: var(--rayon); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .bouton.principal { background: var(--bleu); color: #FFFFFF; border: 2px solid var(--bleu); }
 .bouton.principal:disabled { background: var(--ligne); border-color: var(--ligne); color: var(--aide); cursor: default; }
@@ -81,3 +82,13 @@ h1 { margin: 0; font-size: var(--t-titre); line-height: 30px; color: var(--bleu)
 .ligne-score .valeur { font-weight: 700; white-space: nowrap; }
 .fiche-erreur p { margin: 0; }
 .question-courte { font-weight: 700; }
+.lien { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--bleu); font-weight: 700; text-decoration: underline; cursor: pointer; }
+.bandeau.alerte-sauvegarde { width: 100%; min-height: 44px; border: 0; text-align: left; font: inherit; font-size: var(--t-aide); font-weight: 700; color: var(--texte); cursor: pointer; }
+.bouton.large { width: 100%; }
+.cache { display: none; }
+.message { margin: 0; padding: 8px 12px; border-radius: var(--rayon); font-size: var(--t-aide); }
+.message.ok { background: var(--vert-fond); color: var(--vert); }
+.message.erreur { background: var(--rouge-fond); color: var(--rouge); }
+.valeur.alerte { color: var(--orange); }
+.titre-accueil { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.bouton-icone { flex-shrink: 0; width: 44px; height: 44px; border: 0; border-radius: var(--rayon); background: var(--box); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }

@@ -2,7 +2,7 @@
    Aucun texte en dur : tous les textes viennent de contenus/fr.json (clé → texte). */
 'use strict';
 
-const VERSION = '1.1';
+const VERSION = '1.2';
 const DATE_VERSION = '13/12/2026';
 const CLE_PROGRESSION = 'natq.progression';
 const TAILLE_SERIE = 10;
@@ -10,6 +10,10 @@ const TAILLE_EXAMEN = 40;
 const SEUIL_EXAMEN = 32;               // sur 40
 const DUREE_EXAMEN = 45 * 60 * 1000;   // 45 min
 const ALERTE_TEMPS = 5 * 60 * 1000;    // minuteur en orange sous 5 min
+const ALERTE_SAUVEGARDE_JOURS = 30;     // rappel si la dernière sauvegarde a plus de 30 jours (bible)
+const FORMAT_SAUVEGARDE = 1;
+const CLE_SAUVEGARDE = 'natq.derniereSauvegarde';
+const CLE_AVANT = 'natq.progression.avant';
 
 let T = {};             // textes
 let SOURCES = {};       // édition du livret, date de la liste
@@ -75,6 +79,9 @@ function melanger(liste) {
 function progressionVide() { return { v: 1, ratees: [], series: [], parties: {} }; }
 function stockage() { return codeActif ? sessionStorage : localStorage; }
 function cleProgression() { return codeActif ? 'natq.test.progression' : CLE_PROGRESSION; }
+function cle(nom) { return codeActif ? nom.replace('natq.', 'natq.test.') : nom; }
+function lireValeur(nom) { try { return stockage().getItem(cle(nom)); } catch (e) { return null; } }
+function ecrireValeur(nom, v) { try { if (v === null) stockage().removeItem(cle(nom)); else stockage().setItem(cle(nom), v); } catch (e) { /* stockage indisponible */ } }
 function lireProgression() {
   try {
     const p = JSON.parse(stockage().getItem(cleProgression()));
@@ -299,6 +306,136 @@ function ecranErreurs() {
   ]);
 }
 
+/* ---------- questions d'entretien ---------- */
+function questionsEntretien() { return QUESTIONS.filter(q => q.type === 'entretien'); }
+function demarrerEntretien() {
+  etat = { ecran: 'entretien', entretien: { items: melanger(questionsEntretien()), i: 0, conseil: false } };
+  afficher();
+}
+function ecranEntretien() {
+  const e = etat.entretien; const q = e.items[e.i]; const derniere = e.i + 1 >= e.items.length;
+  return el('div', { class: 'ecran', id: 'ecran-entretien' }, [
+    el('main', { class: 'contenu' }, [
+      el('div', { class: 'entete' }, [
+        el('div', { class: 'ligne' }, [el('span', {}, t('entretien.titre')), el('span', { class: 'compteur', id: 'compteur' }, t('question.progression', { n: e.i + 1, total: e.items.length }))]),
+        el('div', { class: 'jauge', 'aria-hidden': 'true' }, el('div', { style: 'width:' + Math.round(100 * (e.i + 1) / e.items.length) + '%' }))
+      ]),
+      el('p', { class: 'question', id: 'question', 'data-id': q.id }, q.question),
+      el('p', { class: 'aide' }, t('entretien.aide')),
+      e.conseil
+        ? el('div', { class: 'explication', id: 'conseil' }, [el('span', { class: 'verdict' }, t('entretien.conseil')), el('p', {}, q.conseil), el('p', { class: 'aide' }, t('correction.source', { source: texteSource(q.source) }))])
+        : el('button', { class: 'bouton secondaire large', id: 'bouton-conseil', onclick: () => { e.conseil = true; afficher(); } }, t('bouton.voirConseil'))
+    ]),
+    el('div', { class: 'barre' }, [
+      el('button', { class: 'bouton secondaire', id: 'bouton-retour', onclick: () => aller('accueil') }, t('bouton.retour')),
+      el('button', { class: 'bouton principal', id: 'bouton-suivante', onclick: () => { if (derniere) aller('accueil'); else { e.i++; e.conseil = false; afficher(); } } }, derniere ? t('bouton.terminer') : t('bouton.suivante'))
+    ])
+  ]);
+}
+
+/* ---------- sauvegarde, restauration, vérification ---------- */
+function progressionNonVide(p) { return p.ratees.length > 0 || p.series.length > 0 || Object.keys(p.parties).length > 0; }
+function dateDerniereSauvegarde() { const v = lireValeur(CLE_SAUVEGARDE); const d = v ? new Date(v) : null; return d && !isNaN(d) ? d : null; }
+function sauvegardeAncienne() {
+  if (!progressionNonVide(lireProgression())) return false;
+  const d = dateDerniereSauvegarde();
+  return !d || (Date.now() - d.getTime()) > ALERTE_SAUVEGARDE_JOURS * 86400000;
+}
+function formatDate(d) { return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+function contenuSauvegarde() {
+  return JSON.stringify({ appli: 'naturalisation-quiz', format: FORMAT_SAUVEGARDE, version: VERSION, date: new Date().toISOString(), progression: lireProgression() }, null, 2);
+}
+async function sauvegarder() {
+  const texte = contenuSauvegarde();
+  const nom = 'naturalisation-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json';
+  const fichier = new File([texte], nom, { type: 'application/json' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [fichier] })) await navigator.share({ files: [fichier] });
+    else {
+      const url = URL.createObjectURL(fichier);
+      const a = el('a', { href: url, download: nom }); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return; // partage annulé : rien n'est enregistré
+    etat.message = { type: 'erreur', texte: t('sauvegarde.echec') }; afficher(); return;
+  }
+  ecrireValeur(CLE_SAUVEGARDE, new Date().toISOString());
+  etat.message = { type: 'ok', texte: t('sauvegarde.faite') };
+  afficher();
+}
+// Restauration tout ou rien : un fichier étranger, plus récent ou abîmé est refusé sans rien changer.
+function lireFichierSauvegarde(texte) {
+  let d;
+  try { d = JSON.parse(texte); } catch (e) { return { erreur: 'sauvegarde.abime' }; }
+  if (!d || d.appli !== 'naturalisation-quiz') return { erreur: 'sauvegarde.etranger' };
+  if (typeof d.format !== 'number' || d.format > FORMAT_SAUVEGARDE) return { erreur: 'sauvegarde.recent' };
+  const p = d.progression;
+  const ok = p && p.v === 1 && Array.isArray(p.ratees) && p.ratees.every(x => typeof x === 'string')
+    && Array.isArray(p.series) && p.series.every(x => x && Number.isInteger(x.bonnes) && Number.isInteger(x.total))
+    && p.parties && typeof p.parties === 'object' && !Array.isArray(p.parties)
+    && Object.values(p.parties).every(x => x && Number.isInteger(x.bonnes) && Number.isInteger(x.total));
+  if (!ok) return { erreur: 'sauvegarde.abime' };
+  return { progression: p };
+}
+function restaurer(texte) {
+  const r = lireFichierSauvegarde(texte);
+  if (r.erreur) { etat.message = { type: 'erreur', texte: t(r.erreur) }; afficher(); return; }
+  ecrireValeur(CLE_AVANT, JSON.stringify(lireProgression()));
+  ecrireProgression(r.progression);
+  etat.message = { type: 'ok', texte: t('sauvegarde.restauree') };
+  afficher();
+}
+function annulerRestauration() {
+  const avant = lireValeur(CLE_AVANT);
+  if (!avant) return;
+  ecrireProgression(JSON.parse(avant));
+  ecrireValeur(CLE_AVANT, null);
+  etat.message = { type: 'ok', texte: t('sauvegarde.annulee') };
+  afficher();
+}
+function verifierBase() {
+  const p = lireProgression(); const anomalies = [];
+  const ids = new Set(QUESTIONS.map(q => q.id));
+  for (const id of p.ratees) if (!ids.has(id)) anomalies.push(t('verif.orpheline', { id }));
+  if (new Set(p.ratees).size !== p.ratees.length) anomalies.push(t('verif.doublon'));
+  for (const [n, v] of Object.entries(p.parties)) {
+    if (!(v.bonnes >= 0 && v.bonnes <= v.total)) anomalies.push(t('verif.partie', { n }));
+    if (v.derniere && !(v.derniere.bonnes >= 0 && v.derniere.bonnes <= v.derniere.total)) anomalies.push(t('verif.partie', { n }));
+  }
+  p.series.forEach((x, i) => { if (!(x.bonnes >= 0 && x.bonnes <= x.total)) anomalies.push(t('verif.serie', { n: i + 1 })); });
+  etat.verification = anomalies;
+  afficher();
+}
+function ecranSauvegarde() {
+  const d = dateDerniereSauvegarde();
+  const entree = el('input', { type: 'file', accept: 'application/json,.json', id: 'fichier-restauration', class: 'cache' });
+  entree.addEventListener('change', () => {
+    const f = entree.files && entree.files[0]; if (!f) return;
+    f.text().then(restaurer, () => { etat.message = { type: 'erreur', texte: t('sauvegarde.abime') }; afficher(); });
+  });
+  const m = etat.message;
+  const verif = etat.verification;
+  return el('div', { class: 'ecran', id: 'ecran-sauvegarde' }, [
+    el('main', { class: 'contenu' }, [
+      el('div', {}, [el('h1', {}, t('sauvegarde.titre')), el('p', { class: 'aide' }, t('sauvegarde.aide'))]),
+      el('p', { class: 'ligne-score', id: 'derniere-sauvegarde' }, [el('span', {}, t('sauvegarde.derniere')), el('span', { class: 'valeur' + (sauvegardeAncienne() ? ' alerte' : '') }, d ? formatDate(d) : t('sauvegarde.jamais'))]),
+      el('button', { class: 'carte principale', id: 'bouton-sauvegarder', onclick: sauvegarder }, [
+        el('span', { class: 'texte' }, [el('span', { class: 'titre' }, t('sauvegarde.sauvegarder')), el('span', { class: 'detail' }, t('sauvegarde.sauvegarder.detail'))])]),
+      el('button', { class: 'carte', id: 'bouton-restaurer', onclick: () => entree.click() }, [
+        el('span', { class: 'texte' }, [el('span', { class: 'titre' }, t('sauvegarde.restaurer')), el('span', { class: 'detail' }, t('sauvegarde.restaurer.detail'))])]),
+      m ? el('p', { class: 'message ' + m.type, id: 'message-sauvegarde', role: 'status' }, m.texte) : null,
+      m && m.texte === t('sauvegarde.restauree') && lireValeur(CLE_AVANT) ? el('button', { class: 'bouton secondaire large', id: 'bouton-annuler-restauration', onclick: annulerRestauration }, t('sauvegarde.annuler')) : null,
+      el('button', { class: 'bouton secondaire large', id: 'bouton-verifier', onclick: verifierBase }, t('verif.bouton')),
+      verif ? el('div', { class: 'explication', id: 'resultat-verification' }, verif.length === 0
+        ? [el('span', { class: 'verdict' }, t('verif.ok'))]
+        : [el('span', { class: 'verdict' }, t('verif.anomalies', { n: verif.length })), ...verif.map(a => el('p', {}, a))]) : null
+    ]),
+    entree,
+    el('div', { class: 'barre' }, [el('button', { class: 'bouton secondaire', id: 'bouton-retour', onclick: () => aller('accueil') }, t('bouton.retour')), el('span')])
+  ]);
+}
+
 /* ---------- écrans ---------- */
 function carte(opts) {
   const droite = opts.pastille
@@ -313,12 +450,17 @@ function ecranAccueil() {
   const nbRatees = ratéesExistantes(lireProgression()).length;
   return el('div', { class: 'ecran', id: 'ecran-accueil' }, [
     el('main', { class: 'contenu' }, [
-      el('div', {}, [el('h1', {}, t('accueil.titre')), el('p', { class: 'aide' }, t('accueil.sousTitre'))]),
-      MODE_TEST ? el('p', { class: 'bandeau', id: 'bandeau-test' }, t('accueil.modeTest')) : null,
+      el('div', { class: 'titre-accueil' }, [
+        el('div', {}, [el('h1', {}, t('accueil.titre')), el('p', { class: 'aide' }, t('accueil.sousTitre'))]),
+        el('button', { class: 'bouton-icone', id: 'lien-sauvegarde', 'aria-label': t('accueil.sauvegarde'), title: t('accueil.sauvegarde'), onclick: () => aller('sauvegarde') },
+          icone(['M12 3v12', 'M7 10l5 5 5-5', 'M5 21h14'], '#000091', 24))
+      ]),
+      sauvegardeAncienne() ? el('button', { class: 'bandeau alerte-sauvegarde', id: 'alerte-sauvegarde', onclick: () => aller('sauvegarde') }, t('accueil.alerteSauvegarde'))
+        : MODE_TEST ? el('p', { class: 'bandeau', id: 'bandeau-test' }, t('accueil.modeTest')) : null,
       carte({ id: 'carte-examen', principale: true, titre: t('accueil.examen.titre'),
         detail: MODE_TEST ? t('accueil.examen.detailTest', { n: tailleExamen() }) : t('accueil.examen.detail'), desactive: tailleExamen() === 0, action: demarrerExamen }),
       carte({ id: 'carte-entrainement', titre: t('accueil.entrainement.titre'), detail: t('accueil.entrainement.detail'), action: () => aller('parties') }),
-      carte({ id: 'carte-entretien', titre: t('accueil.entretien.titre'), detail: t('accueil.entretien.detail'), desactive: true, pastille: t('accueil.bientot'), neutre: true }),
+      carte({ id: 'carte-entretien', titre: t('accueil.entretien.titre'), detail: t('accueil.entretien.detail'), desactive: questionsEntretien().length === 0, action: demarrerEntretien }),
       carte({ id: 'carte-revoir', titre: t('accueil.revoir.titre'), detail: nbRatees ? t('accueil.revoir.detail') : t('accueil.revoir.vide'),
         desactive: nbRatees === 0, pastille: nbRatees ? String(nbRatees) : null, action: () => demarrer('revoir') }),
       el('p', { class: 'aide pied' }, [
@@ -421,7 +563,7 @@ function ecranMessage(texte) {
 }
 function afficher() {
   const app = document.getElementById('app');
-  const ecrans = { question: ecranQuestion, fin: ecranFin, parties: ecranParties, accueil: ecranAccueil, examen: ecranExamen, resultat: ecranResultat, erreurs: ecranErreurs };
+  const ecrans = { question: ecranQuestion, fin: ecranFin, parties: ecranParties, accueil: ecranAccueil, examen: ecranExamen, resultat: ecranResultat, erreurs: ecranErreurs, entretien: ecranEntretien, sauvegarde: ecranSauvegarde };
   const vue = (ecrans[etat.ecran] || ecranAccueil)();
   app.replaceChildren(vue);
   if (codeActif) app.setAttribute('data-code', codeActif);
@@ -445,6 +587,11 @@ const CODES = {
   'T-EXAMEN-ECHEC-031': { graine: 31, progression: () => progressionVide(), ouvrir: () => resultatTest(31, 40) },
   'T-EXAMEN-TEMPS-045': { graine: 45, progression: () => progressionVide(), ouvrir: () => { const d = Date.now() - DUREE_EXAMEN; demarrerExamen(d, d + DUREE_EXAMEN); terminerExamen(); } },
   'T-EXAMEN-ORANGE-005': { graine: 5, progression: () => progressionVide(), ouvrir: () => { const fin = Date.now() + ALERTE_TEMPS - 1000; demarrerExamen(fin - DUREE_EXAMEN, fin); } },
+  'T-ENTRETIEN-EX-001': { graine: 1, progression: () => progressionVide(), ouvrir: demarrerEntretien },
+  'T-SAUVEGARDE-VIEILLE-031': { graine: 31, progression: () => progressionTest(['T04'], { '2': { bonnes: 2, total: 3 } }),
+    avant: () => ecrireValeur(CLE_SAUVEGARDE, new Date(Date.now() - 31 * 86400000).toISOString()), ouvrir: () => aller('accueil') },
+  'T-SAUVEGARDE-ANOMALIE-001': { graine: 1, progression: () => progressionTest(['T04', 'X99'], { '2': { bonnes: 5, total: 3 } }),
+    ouvrir: () => { aller('sauvegarde'); verifierBase(); } },
   'T-FIN-ZERO-002': { graine: 2, progression: () => progressionVide(), ouvrir: () => {
     etat = { ecran: 'fin', serie: { mode: 'partie', partie: 2, items: QUESTIONS.filter(q => q.partie === 2).map(q => ({ q, ordre: [0, 1, 2, 3] })), i: 2, choisi: null, valide: true, bonnes: 0, ratees: ['T04', 'T05', 'T06'] } };
     afficher();
@@ -475,7 +622,9 @@ function ouvrirCode(saisie) {
   codeActif = code;
   QUESTIONS = QUESTIONS_TEST;
   rng = mulberry32(def.graine);
+  for (const k of Object.keys(sessionStorage)) if (k.startsWith('natq.test.')) sessionStorage.removeItem(k);
   sessionStorage.setItem('natq.test.progression', JSON.stringify(def.progression()));
+  if (def.avant) def.avant();
   outilsVisibles = false;
   def.ouvrir();
   return true;
@@ -515,10 +664,10 @@ async function demarrage() {
   const graine = parseInt(params.get('graine'), 10);
   if (!isNaN(graine)) rng = mulberry32(graine);
   try {
-    const [textes, vraies, test] = await Promise.all([
-      lireJson('contenus/fr.json'), lireJson('contenus/questions.json'), lireJson('donnees/questions-test.json')
+    const [textes, provisoires, vraies, test] = await Promise.all([
+      lireJson('contenus/fr.json'), lireJson('contenus/provisoire.json'), lireJson('contenus/questions.json'), lireJson('donnees/questions-test.json')
     ]);
-    T = textes;
+    T = Object.assign({}, provisoires, textes); // le fichier de contenus l'emporte dès que la clé y existe
     SOURCES = { livret: vraies.livret, liste: vraies.liste };
     MODE_TEST = !(vraies.questions && vraies.questions.length);
     QUESTIONS_TEST = test.questions;

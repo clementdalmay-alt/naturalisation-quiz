@@ -2,6 +2,13 @@
 
 Versions publiées de l'appli, la plus récente en haut.
 
+## 1.2 · 13/12/2026
+
+- Lot 4 : questions d'entretien (vouvoiement, conseil à ouvrir) ; écran Sauvegarde (bouton en haut de l'accueil) : Sauvegarder (fichier complet, partage sur téléphone), Restaurer tout ou rien (fichier étranger, plus récent ou abîmé refusé sans rien changer), « Revenir à avant », date de dernière sauvegarde, rappel sur l'accueil au-delà de 30 jours, « Vérifier la base » (liste les anomalies sans rien modifier).
+- Textes : les clés ajoutées depuis la 1.0 passent dans `contenus/provisoire.json` (Chantier) ; `contenus/fr.json` revient à son état de la 1.0 et appartient à Contenus.
+- Codes de test : T-ENTRETIEN-EX-001, T-SAUVEGARDE-VIEILLE-031, T-SAUVEGARDE-ANOMALIE-001.
+- Tests : 1150 vérifications au vert.
+
 ## 1.1 · 13/12/2026
 
 - Lot 3 : examen blanc (40 questions, ou toutes les questions TEST en mode test ; 45 min ; réussi à 32/40, seuil proportionnel), minuteur orange sous 5 min, fin automatique, ⏩ Passer (la question revient à la fin), sortie confirmée dans l'appli, résultat vert ou rouge avec icône et mot, score par partie, « Mes erreurs », erreurs ajoutées à « À revoir ».

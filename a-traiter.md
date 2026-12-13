@@ -2,6 +2,72 @@
 
 Clés créées par le Chantier avec un texte provisoire. La conversation Contenus lit cette boîte au début de chaque séance, verse les textes dans le fichier de contenus et vide la boîte.
 
+## v1.1 et v1.2 (13 déc. 2026) — nouvelles clés dans `contenus/provisoire.json`
+
+À verser dans `contenus/fr.json` (le Chantier retire ensuite chaque clé de provisoire.json) :
+
+| Clé | Écran | Contexte | Version |
+| --- | --- | --- | --- |
+| `accueil.examen.detailTest` | accueil | provisoire.json | 1.1–1.2 |
+| `examen.entete` | examen | provisoire.json | 1.1–1.2 |
+| `examen.aide` | examen | provisoire.json | 1.1–1.2 |
+| `examen.quitter.question` | examen | provisoire.json | 1.1–1.2 |
+| `bouton.quitter` | bouton | provisoire.json | 1.1–1.2 |
+| `bouton.continuer` | bouton | provisoire.json | 1.1–1.2 |
+| `bouton.passer` | bouton | provisoire.json | 1.1–1.2 |
+| `bouton.revoirErreurs` | bouton | provisoire.json | 1.1–1.2 |
+| `resultat.reussi` | resultat | provisoire.json | 1.1–1.2 |
+| `resultat.echoue` | resultat | provisoire.json | 1.1–1.2 |
+| `resultat.seuilReussi` | resultat | provisoire.json | 1.1–1.2 |
+| `resultat.seuilEchoue` | resultat | provisoire.json | 1.1–1.2 |
+| `resultat.duree` | resultat | provisoire.json | 1.1–1.2 |
+| `resultat.sansReponse.une` | resultat | provisoire.json | 1.1–1.2 |
+| `resultat.sansReponse.plusieurs` | resultat | provisoire.json | 1.1–1.2 |
+| `resultat.parPartie` | resultat | provisoire.json | 1.1–1.2 |
+| `erreurs.titre` | erreurs | provisoire.json | 1.1–1.2 |
+| `erreurs.taReponse` | erreurs | provisoire.json | 1.1–1.2 |
+| `erreurs.sansReponse` | erreurs | provisoire.json | 1.1–1.2 |
+| `erreurs.bonne` | erreurs | provisoire.json | 1.1–1.2 |
+| `codes.desc.T-EXAMEN-SEUIL-032` | codes | provisoire.json | 1.1–1.2 |
+| `codes.desc.T-EXAMEN-ECHEC-031` | codes | provisoire.json | 1.1–1.2 |
+| `codes.desc.T-EXAMEN-TEMPS-045` | codes | provisoire.json | 1.1–1.2 |
+| `codes.desc.T-EXAMEN-ORANGE-005` | codes | provisoire.json | 1.1–1.2 |
+| `accueil.sauvegarde` | accueil | provisoire.json | 1.1–1.2 |
+| `accueil.alerteSauvegarde` | accueil | provisoire.json | 1.1–1.2 |
+| `entretien.titre` | entretien | provisoire.json | 1.1–1.2 |
+| `entretien.aide` | entretien | provisoire.json | 1.1–1.2 |
+| `entretien.conseil` | entretien | provisoire.json | 1.1–1.2 |
+| `bouton.voirConseil` | bouton | provisoire.json | 1.1–1.2 |
+| `bouton.terminer` | bouton | provisoire.json | 1.1–1.2 |
+| `sauvegarde.titre` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.aide` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.derniere` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.jamais` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.sauvegarder` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.sauvegarder.detail` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.restaurer` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.restaurer.detail` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.faite` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.echec` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.restauree` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.annuler` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.annulee` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.etranger` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.recent` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `sauvegarde.abime` | sauvegarde | provisoire.json | 1.1–1.2 |
+| `verif.bouton` | verif | provisoire.json | 1.1–1.2 |
+| `verif.ok` | verif | provisoire.json | 1.1–1.2 |
+| `verif.anomalies` | verif | provisoire.json | 1.1–1.2 |
+| `verif.orpheline` | verif | provisoire.json | 1.1–1.2 |
+| `verif.doublon` | verif | provisoire.json | 1.1–1.2 |
+| `verif.partie` | verif | provisoire.json | 1.1–1.2 |
+| `verif.serie` | verif | provisoire.json | 1.1–1.2 |
+| `codes.desc.T-ENTRETIEN-EX-001` | codes | provisoire.json | 1.1–1.2 |
+| `codes.desc.T-SAUVEGARDE-VIEILLE-031` | codes | provisoire.json | 1.1–1.2 |
+| `codes.desc.T-SAUVEGARDE-ANOMALIE-001` | codes | provisoire.json | 1.1–1.2 |
+
+Retrait demandé : `accueil.bientot` n'est plus utilisée par le code (depuis la 1.2) ; Contenus peut la retirer de `fr.json`.
+
 ## v1.0 (13 déc. 2026) — premier fichier de contenus
 
 Le Chantier a créé `contenus/fr.json` (textes de l'appli) et `contenus/questions.json` (vide : les vraies questions, avec `livret` et `liste`). Contenus en devient seule rédactrice depuis la publication de la v1.0 sur `main`. Les nouvelles clés du Chantier iront ensuite dans `contenus/provisoire.json`.

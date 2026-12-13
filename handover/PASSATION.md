@@ -3,10 +3,13 @@
 Mis à jour : 2026-12-13
 
 ## État
-- v1.0 publiée sur `main` (GitHub Pages) le 13/12/2026 : lots 1 et 2 + codes de test. Tests au vert (`npm test`, 716 vérifications).
+- v1.2 publiée sur `main` (GitHub Pages) le 13/12/2026 : lots 1 à 4 terminés (entraînement par partie, examen blanc, entretien, sauvegarde). Tests au vert (`npm test`, 1150 vérifications).
+- Textes : `contenus/fr.json` = Contenus (état 1.0) ; nouvelles clés du Chantier dans `contenus/provisoire.json` (fr.json l'emporte). `accueil.bientot` à retirer par Contenus.
+- Sauvegarde : fichier JSON {appli, format:1, version, date, progression} ; clés locales `natq.derniereSauvegarde`, `natq.progression.avant`.
 - Codes de test : constante CODES dans app.js ; double tap sur la version ou `?code=` ; progression de test en sessionStorage (`natq.test.progression`).
 - Structure : `index.html`, `styles.css`, `app.js` (aucun texte en dur), `sw.js` (cache, nom = natq-VERSION), `manifest.webmanifest`, `icones/`, `contenus/` (Contenus), `donnees/questions-test.json`, `tests/run.mjs`.
 - Progression : `localStorage` clé `natq.progression` (v:1, ratees, series, parties). `?graine=N` fixe les tirages.
+- Écart corrigé en 1.2 : en 1.1, le Chantier avait ajouté des clés dans fr.json (fichier de Contenus) ; déplacées dans provisoire.json.
 - Écart connu : message de secours « Erreur de chargement. / Pas de réseau. » en dur dans app.js (affiché seulement quand les textes ne se chargent pas).
 
 ## Décisions de Clément (13 déc. 2026)
@@ -22,9 +25,9 @@ Mis à jour : 2026-12-13
 
 ## Prochain travail
 - Planche : https://claude.ai/artifact/DwSgKGmyHnbLiVznb2LUkU.
-- « Vas-y pour tous les prochains lots » (13 déc., 4 h 44) : lot 3 (examen blanc) puis lot 4 (entretien, Sauvegarder / Restaurer).
-- 3 écarts du lot 1 en attente de réponse (Entraînement en bleu, score de série en bleu, compteur « 2 / 10 ») : sans « Oui », les retirer.
+- Plus aucun lot prévu : prochaine étape = vraies questions par Contenus (`contenus-v1`), puis « intègre la v1 » ; date de la liste officielle à remplir.
+- 2 écarts du lot 1 en attente de réponse (score de série en bleu, compteur « 2 / 10 ») : sans « Oui », les retirer. Le 3e (Entraînement en bleu) est caduc : l'Examen blanc a repris le bouton bleu en 1.1.
 - Dépôt public et Pages activés par Clément le 13 déc. (le proxy de la session bloque github.io : tester en local).
 
 ## Commit publié
-- v1.0 : 982ce2c (contenu) ; commit de passation juste après
+- v1.0 : 982ce2c ; v1.1 : 56c1488 ; v1.2 : voir le commit « Lot 4 » (passation dans le même commit)
