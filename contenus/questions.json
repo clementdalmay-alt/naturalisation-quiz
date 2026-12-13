@@ -1,6 +1,3215 @@
 {
-  "_info": "Vraies questions. Rédacteur unique : conversation Contenus. Chaque question cite sa source (page du livret ou numéro de la liste officielle). Tant que la liste est vide, l'appli utilise les questions TEST de donnees/questions-test.json.",
+  "_info": "Vraies questions. Rédacteur unique : conversation Contenus. Chaque question cite sa page du livret (source). Champ facultatif « liste » : rang de la question dans la liste officielle du 12 décembre 2025 (ordre du PDF, la liste n'est pas numérotée). Champ facultatif « situation » : mise en situation.",
   "livret": "mai 2026",
-  "liste": "[date de la liste officielle]",
-  "questions": []
+  "liste": "12 décembre 2025",
+  "questions": [
+    {
+      "id": "P1-01",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Quelle est la devise de la République française ?",
+      "choix": [
+        "Liberté, égalité, fraternité",
+        "Travail, famille, patrie",
+        "Unité, progrès, justice",
+        "Paix, travail, patrie"
+      ],
+      "bonne": 0,
+      "explication": "La devise « liberté, égalité, fraternité » rassemble les valeurs fondatrices de la République.",
+      "source": {
+        "type": "livret",
+        "page": 6
+      },
+      "liste": 17
+    },
+    {
+      "id": "P1-02",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Où peut-on voir la devise de la République ?",
+      "choix": [
+        "Uniquement dans les livres d'histoire",
+        "Sur le fronton des bâtiments publics, comme les mairies",
+        "Sur les lieux de culte",
+        "Uniquement à l'Élysée"
+      ],
+      "bonne": 1,
+      "explication": "La devise est inscrite sur le fronton des bâtiments publics : préfectures, mairies…",
+      "source": {
+        "type": "livret",
+        "page": 6
+      },
+      "liste": 9
+    },
+    {
+      "id": "P1-03",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Une des valeurs de la devise est l'égalité. Qu'est-ce que cela signifie ?",
+      "choix": [
+        "Tout le monde gagne le même salaire",
+        "Chacun possède les mêmes biens",
+        "Tous les citoyens ont les mêmes droits, quels que soient leur sexe, leur origine ou leur religion",
+        "Les lois changent selon la région"
+      ],
+      "bonne": 2,
+      "explication": "L'égalité est inscrite à l'article 1er de la Constitution de 1958 et à l'article 1er de la Déclaration de 1789.",
+      "source": {
+        "type": "livret",
+        "page": 6
+      },
+      "liste": 22
+    },
+    {
+      "id": "P1-04",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Un propriétaire refuse de louer son appartement à une personne à cause de son origine. Qu'en dit la loi ?",
+      "choix": [
+        "C'est son droit, il choisit librement",
+        "C'est permis si c'est écrit dans l'annonce",
+        "C'est permis pour un logement privé",
+        "C'est une discrimination, punie par la loi"
+      ],
+      "bonne": 3,
+      "explication": "Traiter quelqu'un différemment à cause de son origine, pour un logement par exemple, est une discrimination punie par la loi.",
+      "source": {
+        "type": "livret",
+        "page": 6
+      },
+      "situation": true
+    },
+    {
+      "id": "P1-05",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Quel terme désigne la haine ou les préjugés contre les Juifs ?",
+      "choix": [
+        "L'antisémitisme",
+        "Le sexisme",
+        "Le prosélytisme",
+        "L'athéisme"
+      ],
+      "bonne": 0,
+      "explication": "L'antisémitisme est une forme de racisme et de haine dirigée contre les Juifs, fondée sur des préjugés.",
+      "source": {
+        "type": "livret",
+        "page": 7
+      },
+      "liste": 32
+    },
+    {
+      "id": "P1-06",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Lors d'un entretien d'embauche, l'employeur demande à une candidate quelle est sa religion. Que dit la règle ?",
+      "choix": [
+        "L'employeur peut poser toutes les questions qu'il veut",
+        "Le choix doit reposer sur des raisons professionnelles, pas sur la religion",
+        "C'est permis dans les grandes entreprises",
+        "C'est permis s'il ne le note pas"
+      ],
+      "bonne": 1,
+      "explication": "Toute décision d'un employeur (embauche, promotion…) doit être fondée sur des raisons professionnelles et non personnelles.",
+      "source": {
+        "type": "livret",
+        "page": 7
+      },
+      "liste": 2,
+      "situation": true
+    },
+    {
+      "id": "P1-07",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Que signifie le mot « fraternité » dans la devise ?",
+      "choix": [
+        "L'obligation d'aider seulement sa famille",
+        "La solidarité entre personnes de même religion",
+        "La volonté de vivre ensemble et la solidarité entre tous, sans distinction d'origine ou de religion",
+        "L'égalité des salaires"
+      ],
+      "bonne": 2,
+      "explication": "La fraternité républicaine repose sur la capacité à voir en l'autre un semblable malgré les différences. Elle est civique, pas basée sur l'origine ou la religion.",
+      "source": {
+        "type": "livret",
+        "page": 7
+      },
+      "liste": 15
+    },
+    {
+      "id": "P1-08",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Pourquoi payer ses impôts est-il un acte solidaire ?",
+      "choix": [
+        "Ils servent seulement à payer les élus",
+        "Ils sont reversés aux entreprises privées",
+        "Ils remboursent les dettes des particuliers",
+        "Les impôts financent les services publics, au bénéfice de tous"
+      ],
+      "bonne": 3,
+      "explication": "Remplir ses obligations fiscales permet de financer les services publics pour tout le monde : c'est un acte de solidarité.",
+      "source": {
+        "type": "livret",
+        "page": 7
+      },
+      "liste": 4
+    },
+    {
+      "id": "P1-09",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Que commémore la fête nationale du 14 juillet ?",
+      "choix": [
+        "La prise de la Bastille en 1789 et la fête de la Fédération en 1790",
+        "La fin de la Seconde Guerre mondiale",
+        "L'armistice de la Première Guerre mondiale",
+        "Le couronnement de Napoléon"
+      ],
+      "bonne": 0,
+      "explication": "Depuis 1880, le 14 juillet célèbre la prise de la Bastille (14 juillet 1789) et la fête de la Fédération (14 juillet 1790).",
+      "source": {
+        "type": "livret",
+        "page": 8
+      },
+      "liste": 13
+    },
+    {
+      "id": "P1-10",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Qui a écrit La Marseillaise, en 1792 ?",
+      "choix": [
+        "Victor Hugo",
+        "Rouget de Lisle",
+        "Napoléon Bonaparte",
+        "Jean Jaurès"
+      ],
+      "bonne": 1,
+      "explication": "L'hymne national, La Marseillaise, a été écrit en 1792 par Rouget de Lisle.",
+      "source": {
+        "type": "livret",
+        "page": 8
+      },
+      "liste": 179
+    },
+    {
+      "id": "P1-11",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Complétez les paroles de La Marseillaise : « Allons enfants de la Patrie… »",
+      "choix": [
+        "« La liberté nous attend ! »",
+        "« Marchons vers la victoire ! »",
+        "« Le jour de gloire est arrivé ! »",
+        "« Le peuple s'est levé ! »"
+      ],
+      "bonne": 2,
+      "explication": "Le premier couplet commence ainsi : « Allons enfants de la Patrie, le jour de gloire est arrivé ! »",
+      "source": {
+        "type": "livret",
+        "page": 9
+      },
+      "liste": 1
+    },
+    {
+      "id": "P1-12",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Que porte Marianne sur la tête ?",
+      "choix": [
+        "Une couronne",
+        "Un casque de soldat",
+        "Un chapeau à plumes",
+        "Un bonnet phrygien, symbole de la liberté"
+      ],
+      "bonne": 3,
+      "explication": "Marianne, symbole de la République, porte un bonnet phrygien, symbole de la liberté.",
+      "source": {
+        "type": "livret",
+        "page": 8
+      },
+      "liste": 14
+    },
+    {
+      "id": "P1-13",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Depuis quelle année le drapeau bleu, blanc, rouge est-il le drapeau officiel de la France ?",
+      "choix": [
+        "1794",
+        "1958",
+        "1870",
+        "1918"
+      ],
+      "bonne": 0,
+      "explication": "Créé pendant la Révolution, le drapeau tricolore est officiel depuis 1794, sauf sous la Restauration (1814-1830).",
+      "source": {
+        "type": "livret",
+        "page": 8
+      }
+    },
+    {
+      "id": "P1-14",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Selon la Constitution, la France est une République…",
+      "choix": [
+        "fédérale, laïque, libérale et sociale",
+        "indivisible, laïque, démocratique et sociale",
+        "indivisible, chrétienne, démocratique et sociale",
+        "royale, laïque, démocratique et sociale"
+      ],
+      "bonne": 1,
+      "explication": "L'article 1er de la Constitution du 4 octobre 1958 dit : « La France est une République indivisible, laïque, démocratique et sociale. »",
+      "source": {
+        "type": "livret",
+        "page": 10
+      },
+      "liste": 20
+    },
+    {
+      "id": "P1-15",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Quel jour célèbre-t-on officiellement la laïcité en France ?",
+      "choix": [
+        "Le 14 juillet",
+        "Le 1er mai",
+        "Le 9 décembre",
+        "Le 11 novembre"
+      ],
+      "bonne": 2,
+      "explication": "La laïcité, principe de valeur constitutionnelle, est officiellement célébrée le 9 décembre.",
+      "source": {
+        "type": "livret",
+        "page": 10
+      },
+      "liste": 30
+    },
+    {
+      "id": "P1-16",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Que garantit le principe de laïcité ?",
+      "choix": [
+        "Une religion officielle pour tout le pays",
+        "L'interdiction de toutes les religions",
+        "L'obligation de pratiquer une religion",
+        "La liberté de croire ou de ne pas croire, et de changer de religion"
+      ],
+      "bonne": 3,
+      "explication": "La laïcité garantit la liberté de conscience : avoir ou non une religion, en changer ou ne plus en avoir.",
+      "source": {
+        "type": "livret",
+        "page": 10
+      },
+      "liste": 29
+    },
+    {
+      "id": "P1-17",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Une personne veut changer de religion. Peut-elle le faire ?",
+      "choix": [
+        "Oui, librement",
+        "Non, c'est interdit",
+        "Oui, avec l'accord de sa famille",
+        "Oui, avec l'autorisation du maire"
+      ],
+      "bonne": 0,
+      "explication": "La laïcité garantit le droit de changer de religion (droit de se convertir) ou de ne plus en avoir.",
+      "source": {
+        "type": "livret",
+        "page": 10
+      },
+      "liste": 23,
+      "situation": true
+    },
+    {
+      "id": "P1-18",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Une personne déclare ne croire en aucun dieu. On peut dire qu'elle est :",
+      "choix": [
+        "agnostique",
+        "athée",
+        "croyante",
+        "pratiquante"
+      ],
+      "bonne": 1,
+      "explication": "Une personne est dite « athée » quand elle ne croit en aucune religion, « agnostique » quand elle est sceptique vis-à-vis de la religion.",
+      "source": {
+        "type": "livret",
+        "page": 10
+      },
+      "liste": 38
+    },
+    {
+      "id": "P1-19",
+      "partie": 1,
+      "type": "qcm",
+      "question": "En quelle année a été votée la loi de séparation des Églises et de l'État ?",
+      "choix": [
+        "1789",
+        "1958",
+        "1905",
+        "1946"
+      ],
+      "bonne": 2,
+      "explication": "La loi de 1905 sépare l'État et les organisations religieuses : c'est le texte de référence de la laïcité.",
+      "source": {
+        "type": "livret",
+        "page": 11
+      },
+      "liste": 27
+    },
+    {
+      "id": "P1-20",
+      "partie": 1,
+      "type": "qcm",
+      "question": "En France, l'État peut-il financer :",
+      "choix": [
+        "la construction d'un nouveau lieu de culte",
+        "le fonctionnement d'une organisation religieuse",
+        "le salaire des responsables religieux partout en France",
+        "la restauration d'un monument religieux classé au patrimoine"
+      ],
+      "bonne": 3,
+      "explication": "L'État ne soutient aucune religion, mais il peut financer la restauration d'un monument religieux classé (exception historique : l'Alsace et la Moselle).",
+      "source": {
+        "type": "livret",
+        "page": 11
+      },
+      "liste": 26
+    },
+    {
+      "id": "P1-21",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Une personne distribue dans la rue des tracts sur sa religion, sans troubler l'ordre public. Est-ce permis ?",
+      "choix": [
+        "Oui, tant qu'elle ne force personne et ne trouble pas l'ordre public",
+        "Non, c'est toujours interdit",
+        "Oui, mais seulement le dimanche",
+        "Oui, avec l'autorisation du préfet"
+      ],
+      "bonne": 0,
+      "explication": "Le prosélytisme est autorisé s'il n'utilise ni violence, ni menace, ni pression. Il reste interdit dans les services publics.",
+      "source": {
+        "type": "livret",
+        "page": 11
+      },
+      "situation": true
+    },
+    {
+      "id": "P1-22",
+      "partie": 1,
+      "type": "qcm",
+      "question": "En France, se moquer d'une religion, par exemple avec une caricature, est :",
+      "choix": [
+        "puni d'une amende",
+        "autorisé : le blasphème n'est pas un délit",
+        "puni de prison",
+        "interdit dans les journaux"
+      ],
+      "bonne": 1,
+      "explication": "Chacun peut critiquer ou se moquer d'une religion, y compris par la caricature : c'est la liberté d'expression.",
+      "source": {
+        "type": "livret",
+        "page": 11
+      }
+    },
+    {
+      "id": "P1-23",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Pour quel motif peut-on limiter la liberté d'expression ?",
+      "choix": [
+        "La critique du gouvernement",
+        "La caricature d'une religion",
+        "L'incitation à la haine raciale, ethnique ou religieuse",
+        "Un désaccord avec le maire"
+      ],
+      "bonne": 2,
+      "explication": "La liberté d'expression a des limites : diffamation, injures publiques, incitation à la haine ou à la discrimination, négationnisme…",
+      "source": {
+        "type": "livret",
+        "page": 12
+      },
+      "liste": 124
+    },
+    {
+      "id": "P1-24",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Une usagère se rend à la mairie en portant un foulard religieux. Peut-elle y faire ses démarches ?",
+      "choix": [
+        "Non, c'est interdit dans un service public",
+        "Oui, mais seulement si elle l'enlève au guichet",
+        "Non, sauf avec une autorisation écrite",
+        "Oui : la neutralité s'impose aux agents, pas aux usagers"
+      ],
+      "bonne": 3,
+      "explication": "Les usagers peuvent porter un signe religieux dans un service public, s'ils respectent les règles de fonctionnement du service.",
+      "source": {
+        "type": "livret",
+        "page": 12
+      },
+      "liste": 25,
+      "situation": true
+    },
+    {
+      "id": "P1-25",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Un agent qui travaille à l'accueil d'une mairie peut-il porter un signe religieux pendant son travail ?",
+      "choix": [
+        "Non, les agents publics doivent rester neutres",
+        "Oui, s'il est discret",
+        "Oui, sans aucune limite",
+        "Oui, s'il travaille à mi-temps"
+      ],
+      "bonne": 0,
+      "explication": "Pour garantir la neutralité de l'État, les agents publics ne peuvent pas montrer leur religion ni leurs opinions au travail.",
+      "source": {
+        "type": "livret",
+        "page": 13
+      },
+      "situation": true
+    },
+    {
+      "id": "P1-26",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Un salarié d'une entreprise privée peut-il porter un signe religieux au travail ?",
+      "choix": [
+        "Non, jamais",
+        "Oui, sauf si cela gêne le bon fonctionnement de l'entreprise ou la sécurité",
+        "Oui, sans aucune limite possible",
+        "Seulement avec l'accord du maire"
+      ],
+      "bonne": 1,
+      "explication": "Les salariés du privé peuvent exprimer leur religion ; l'employeur peut fixer des limites justifiées dans le règlement intérieur.",
+      "source": {
+        "type": "livret",
+        "page": 13
+      },
+      "situation": true
+    },
+    {
+      "id": "P1-27",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Quel signe religieux un élève peut-il porter dans une école publique ?",
+      "choix": [
+        "Un voile",
+        "Une kippa",
+        "Un signe discret, comme une petite médaille",
+        "Une grande croix bien visible"
+      ],
+      "bonne": 2,
+      "explication": "La loi du 15 mars 2004 interdit à l'école publique les signes qui montrent la religion de manière ostensible. Les signes discrets sont autorisés.",
+      "source": {
+        "type": "livret",
+        "page": 13
+      },
+      "liste": 31
+    },
+    {
+      "id": "P1-28",
+      "partie": 1,
+      "type": "qcm",
+      "question": "Des parents demandent que leur enfant ne suive pas un cours du programme, pour des raisons religieuses. Est-ce possible ?",
+      "choix": [
+        "Oui, sur simple demande écrite",
+        "Oui, avec un certificat médical",
+        "Oui, si l'école propose un autre cours",
+        "Non, on ne peut pas refuser un enseignement du programme pour des raisons religieuses"
+      ],
+      "bonne": 3,
+      "explication": "À l'école publique, il n'est pas possible de refuser, en raison de sa religion, un enseignement du programme scolaire.",
+      "source": {
+        "type": "livret",
+        "page": 13
+      },
+      "situation": true
+    },
+    {
+      "id": "P2-01",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Selon l'article 2 de la Constitution, quel est le principe de la République ?",
+      "choix": [
+        "« Le gouvernement du peuple, par le peuple et pour le peuple »",
+        "« Un roi, une loi, une foi »",
+        "« L'État, c'est moi »",
+        "« Le pouvoir aux plus anciens »"
+      ],
+      "bonne": 0,
+      "explication": "L'article 2 de la Constitution de 1958 définit ainsi le principe de la démocratie.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      }
+    },
+    {
+      "id": "P2-02",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Qu'est-ce que l'État de droit ?",
+      "choix": [
+        "Un système où l'État peut agir sans contrôle",
+        "Un système où la loi doit être respectée par tous, y compris par l'État",
+        "Un pays dirigé par des juges",
+        "Un pays où chaque région fait ses propres lois"
+      ],
+      "bonne": 1,
+      "explication": "L'État de droit s'oppose à l'État arbitraire : il protège les libertés, sépare les pouvoirs et garantit l'indépendance de la justice.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 56
+    },
+    {
+      "id": "P2-03",
+      "partie": 2,
+      "type": "qcm",
+      "question": "De quand date la Constitution actuelle de la France (Ve République) ?",
+      "choix": [
+        "1946",
+        "1789",
+        "1958",
+        "1875"
+      ],
+      "bonne": 2,
+      "explication": "La Constitution actuelle est celle de la Ve République, adoptée en 1958 par référendum.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      }
+    },
+    {
+      "id": "P2-04",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quelle est l'une des voies possibles pour modifier la Constitution ?",
+      "choix": [
+        "Une décision du Premier ministre seul",
+        "Un décret du préfet",
+        "Un vote des conseils municipaux",
+        "Un vote du Parlement réuni en Congrès"
+      ],
+      "bonne": 3,
+      "explication": "Les modifications de la Constitution doivent être approuvées par référendum ou par le Parlement réuni en Congrès.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 69
+    },
+    {
+      "id": "P2-05",
+      "partie": 2,
+      "type": "qcm",
+      "question": "La séparation des pouvoirs est un principe fondamental. Quels sont les trois pouvoirs ?",
+      "choix": [
+        "Législatif, exécutif et judiciaire",
+        "Militaire, religieux et civil",
+        "National, régional et local",
+        "Économique, social et culturel"
+      ],
+      "bonne": 0,
+      "explication": "Le législatif vote les lois, l'exécutif les met en œuvre, le judiciaire rend la justice.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 55
+    },
+    {
+      "id": "P2-06",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Qui vote les lois ?",
+      "choix": [
+        "Le Président de la République",
+        "Le Parlement (Assemblée nationale et Sénat)",
+        "Le Conseil constitutionnel",
+        "Les préfets"
+      ],
+      "bonne": 1,
+      "explication": "Le Parlement, composé de l'Assemblée nationale et du Sénat, vote les lois et contrôle le Gouvernement.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 54
+    },
+    {
+      "id": "P2-07",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quelle est la durée du mandat du Président de la République ?",
+      "choix": [
+        "4 ans",
+        "6 ans",
+        "5 ans",
+        "7 ans"
+      ],
+      "bonne": 2,
+      "explication": "Le Président est élu au suffrage universel direct pour cinq ans, renouvelables une fois.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 59
+    },
+    {
+      "id": "P2-08",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quelle condition est obligatoire pour se présenter à l'élection présidentielle ?",
+      "choix": [
+        "Avoir été ministre",
+        "Être député",
+        "Avoir plus de 50 ans",
+        "Obtenir 500 parrainages d'élus"
+      ],
+      "bonne": 3,
+      "explication": "Seuls les candidats qui ont obtenu 500 parrainages d'élus peuvent se présenter.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 72
+    },
+    {
+      "id": "P2-09",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Comment est désigné le Premier ministre ?",
+      "choix": [
+        "Il est nommé par le Président de la République",
+        "Il est élu par les citoyens",
+        "Il est élu par les sénateurs",
+        "Il est tiré au sort parmi les députés"
+      ],
+      "bonne": 0,
+      "explication": "Le Président nomme le Gouvernement, issu de la majorité aux élections législatives.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 39
+    },
+    {
+      "id": "P2-10",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Qui dirige l'action du Gouvernement ?",
+      "choix": [
+        "Le président du Sénat",
+        "Le Premier ministre",
+        "Le Conseil constitutionnel",
+        "Le maire de Paris"
+      ],
+      "bonne": 1,
+      "explication": "Le Premier ministre dirige l'action du Gouvernement ; les ministres sont nommés sur sa proposition.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 62
+    },
+    {
+      "id": "P2-11",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Comment sont désignés les députés ?",
+      "choix": [
+        "Ils sont nommés par le Président",
+        "Ils sont élus par les maires",
+        "Ils sont élus au suffrage universel direct, lors des élections législatives",
+        "Ils sont désignés par les partis"
+      ],
+      "bonne": 2,
+      "explication": "Les 577 députés de l'Assemblée nationale sont élus directement par les citoyens.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 53
+    },
+    {
+      "id": "P2-12",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quelle est la durée du mandat des députés ?",
+      "choix": [
+        "3 ans",
+        "6 ans",
+        "9 ans",
+        "5 ans"
+      ],
+      "bonne": 3,
+      "explication": "Les députés sont élus tous les cinq ans lors des élections législatives.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 60
+    },
+    {
+      "id": "P2-13",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quelle est la durée du mandat des sénateurs ?",
+      "choix": [
+        "6 ans",
+        "5 ans",
+        "4 ans",
+        "10 ans"
+      ],
+      "bonne": 0,
+      "explication": "Les 348 sénateurs sont élus au suffrage universel indirect pour six ans.",
+      "source": {
+        "type": "livret",
+        "page": 16
+      },
+      "liste": 61
+    },
+    {
+      "id": "P2-14",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quel est le rôle du Conseil constitutionnel ?",
+      "choix": [
+        "Voter le budget de l'État",
+        "Vérifier que les lois respectent la Constitution",
+        "Juger les vols et les délits",
+        "Nommer les ministres"
+      ],
+      "bonne": 1,
+      "explication": "Le Conseil constitutionnel veille à la conformité des lois avec la Constitution et contrôle la régularité des élections nationales.",
+      "source": {
+        "type": "livret",
+        "page": 17
+      },
+      "liste": 71
+    },
+    {
+      "id": "P2-15",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Qui sanctionne l'auteur d'un vol ?",
+      "choix": [
+        "Le maire",
+        "La victime elle-même",
+        "La justice (les juges)",
+        "Le préfet"
+      ],
+      "bonne": 2,
+      "explication": "La justice sanctionne les infractions par des peines prévues par la loi (prison, amende…).",
+      "source": {
+        "type": "livret",
+        "page": 17
+      },
+      "liste": 64
+    },
+    {
+      "id": "P2-16",
+      "partie": 2,
+      "type": "qcm",
+      "question": "En quelle année les femmes françaises ont-elles obtenu le droit de vote ?",
+      "choix": [
+        "1848",
+        "1918",
+        "1968",
+        "1944"
+      ],
+      "bonne": 3,
+      "explication": "Les femmes ont obtenu le droit de vote en avril 1944 et ont voté pour la première fois en avril 1945.",
+      "source": {
+        "type": "livret",
+        "page": 17
+      },
+      "liste": 162
+    },
+    {
+      "id": "P2-17",
+      "partie": 2,
+      "type": "qcm",
+      "question": "À quel âge peut-on devenir électeur en France ?",
+      "choix": [
+        "18 ans",
+        "16 ans",
+        "20 ans",
+        "21 ans"
+      ],
+      "bonne": 0,
+      "explication": "Pour voter, il faut être majeur (au moins 18 ans), français, inscrit sur les listes électorales et ne pas être privé de ses droits civiques.",
+      "source": {
+        "type": "livret",
+        "page": 17
+      },
+      "liste": 50
+    },
+    {
+      "id": "P2-18",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Une personne sans accès à internet veut s'inscrire sur les listes électorales. Où peut-elle le faire ?",
+      "choix": [
+        "Au commissariat",
+        "À la mairie de son lieu de résidence",
+        "À la préfecture de région uniquement",
+        "Au bureau de poste"
+      ],
+      "bonne": 1,
+      "explication": "On peut s'inscrire sur internet ou à la mairie de son lieu de résidence.",
+      "source": {
+        "type": "livret",
+        "page": 17
+      },
+      "liste": 49
+    },
+    {
+      "id": "P2-19",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Les citoyens de l'Union européenne qui vivent en France peuvent-ils voter aux élections municipales ?",
+      "choix": [
+        "Non, jamais",
+        "Oui, à toutes les élections, y compris présidentielle",
+        "Oui, aux élections municipales et européennes",
+        "Seulement après 10 ans de résidence"
+      ],
+      "bonne": 2,
+      "explication": "Les ressortissants d'un État de l'Union peuvent voter aux élections municipales et européennes du pays où ils sont installés.",
+      "source": {
+        "type": "livret",
+        "page": 17
+      },
+      "liste": 86
+    },
+    {
+      "id": "P2-20",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quelle est la durée du mandat du conseil municipal et du maire ?",
+      "choix": [
+        "4 ans",
+        "5 ans",
+        "7 ans",
+        "6 ans"
+      ],
+      "bonne": 3,
+      "explication": "Chaque commune est gérée par un maire et un conseil municipal élus pour six ans.",
+      "source": {
+        "type": "livret",
+        "page": 19
+      },
+      "liste": 57
+    },
+    {
+      "id": "P2-21",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Qui gère les écoles maternelles et primaires publiques ?",
+      "choix": [
+        "La commune",
+        "Le département",
+        "La région",
+        "L'Union européenne"
+      ],
+      "bonne": 0,
+      "explication": "Les communes sont responsables des écoles primaires publiques (maternelles et élémentaires).",
+      "source": {
+        "type": "livret",
+        "page": 19
+      },
+      "liste": 66
+    },
+    {
+      "id": "P2-22",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Qui gère les collèges publics ?",
+      "choix": [
+        "La commune",
+        "Le département",
+        "La région",
+        "Le Sénat"
+      ],
+      "bonne": 1,
+      "explication": "Les conseils départementaux sont responsables des collèges publics, de l'action sociale et des routes départementales.",
+      "source": {
+        "type": "livret",
+        "page": 19
+      },
+      "liste": 65
+    },
+    {
+      "id": "P2-23",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quelle collectivité est responsable des transports régionaux et des lycées publics ?",
+      "choix": [
+        "La commune",
+        "Le département",
+        "La région",
+        "L'intercommunalité"
+      ],
+      "bonne": 2,
+      "explication": "Les régions sont chargées des transports publics, du développement économique, de la formation professionnelle et des lycées.",
+      "source": {
+        "type": "livret",
+        "page": 19
+      },
+      "liste": 68
+    },
+    {
+      "id": "P2-24",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Combien y a-t-il de départements en France ?",
+      "choix": [
+        "95",
+        "96",
+        "120",
+        "101"
+      ],
+      "bonne": 3,
+      "explication": "La France compte 101 départements : 96 en métropole et 5 en outre-mer.",
+      "source": {
+        "type": "livret",
+        "page": 19
+      },
+      "liste": 73
+    },
+    {
+      "id": "P2-25",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Qui représente l'État dans un département ?",
+      "choix": [
+        "Le préfet",
+        "Le maire",
+        "Le président du conseil départemental",
+        "Le député"
+      ],
+      "bonne": 0,
+      "explication": "Dans les territoires, l'État est représenté par les préfets de région et de département.",
+      "source": {
+        "type": "livret",
+        "page": 19
+      },
+      "liste": 75
+    },
+    {
+      "id": "P2-26",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quelle île fait partie des Antilles françaises ?",
+      "choix": [
+        "La Réunion",
+        "La Martinique",
+        "La Corse",
+        "Mayotte"
+      ],
+      "bonne": 1,
+      "explication": "La Martinique, la Guadeloupe, Saint-Martin et Saint-Barthélemy forment les Antilles françaises.",
+      "source": {
+        "type": "livret",
+        "page": 20
+      },
+      "liste": 195
+    },
+    {
+      "id": "P2-27",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Combien d'États font partie de l'Union européenne au 1er janvier 2025 ?",
+      "choix": [
+        "25",
+        "28",
+        "27",
+        "30"
+      ],
+      "bonne": 2,
+      "explication": "L'Union compte 27 États membres depuis la sortie du Royaume-Uni en 2020.",
+      "source": {
+        "type": "livret",
+        "page": 22
+      },
+      "liste": 87
+    },
+    {
+      "id": "P2-28",
+      "partie": 2,
+      "type": "qcm",
+      "question": "En quelle année a été signé le traité de Maastricht, qui crée l'Union européenne ?",
+      "choix": [
+        "1957",
+        "1981",
+        "2002",
+        "1992"
+      ],
+      "bonne": 3,
+      "explication": "En 1992, le traité de Maastricht crée l'Union européenne et la citoyenneté européenne.",
+      "source": {
+        "type": "livret",
+        "page": 22
+      },
+      "liste": 88
+    },
+    {
+      "id": "P2-29",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quel État a quitté l'Union européenne en 2020 ?",
+      "choix": [
+        "Le Royaume-Uni",
+        "La Grèce",
+        "Le Danemark",
+        "L'Irlande"
+      ],
+      "bonne": 0,
+      "explication": "En 2020, le Royaume-Uni quitte l'Union européenne : c'est le Brexit.",
+      "source": {
+        "type": "livret",
+        "page": 22
+      },
+      "liste": 90
+    },
+    {
+      "id": "P2-30",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Où siège le Parlement européen ?",
+      "choix": [
+        "À Paris",
+        "À Strasbourg",
+        "À Genève",
+        "À Rome"
+      ],
+      "bonne": 1,
+      "explication": "Le Parlement européen siège à Strasbourg, en France. Ses députés sont élus tous les cinq ans par les citoyens européens.",
+      "source": {
+        "type": "livret",
+        "page": 23
+      },
+      "liste": 95
+    },
+    {
+      "id": "P2-31",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quel est l'hymne de l'Union européenne ?",
+      "choix": [
+        "La Marseillaise",
+        "Le Beau Danube bleu",
+        "L'Ode à la joie, de Beethoven",
+        "Le Boléro de Ravel"
+      ],
+      "bonne": 2,
+      "explication": "Adopté en 1985, l'hymne européen est extrait de la Neuvième symphonie de Beethoven.",
+      "source": {
+        "type": "livret",
+        "page": 23
+      },
+      "liste": 92
+    },
+    {
+      "id": "P2-32",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quelle est la devise de l'Union européenne ?",
+      "choix": [
+        "« Liberté, égalité, fraternité »",
+        "« L'union fait la force »",
+        "« Paix et prospérité »",
+        "« Unie dans la diversité »"
+      ],
+      "bonne": 3,
+      "explication": "La devise de l'Union européenne est « Unie dans la diversité ».",
+      "source": {
+        "type": "livret",
+        "page": 23
+      },
+      "liste": 91
+    },
+    {
+      "id": "P2-33",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Quand est célébrée la journée de l'Europe ?",
+      "choix": [
+        "Le 9 mai",
+        "Le 14 juillet",
+        "Le 1er janvier",
+        "Le 11 novembre"
+      ],
+      "bonne": 0,
+      "explication": "Le 9 mai rappelle la déclaration de Robert Schuman du 9 mai 1950, acte de naissance de la coopération européenne.",
+      "source": {
+        "type": "livret",
+        "page": 23
+      },
+      "liste": 82
+    },
+    {
+      "id": "P2-34",
+      "partie": 2,
+      "type": "qcm",
+      "question": "Où se trouve la Commission européenne ?",
+      "choix": [
+        "À Strasbourg",
+        "À Bruxelles (Belgique)",
+        "À Luxembourg",
+        "À Berlin"
+      ],
+      "bonne": 1,
+      "explication": "La Commission européenne, organe exécutif de l'Union, est située à Bruxelles.",
+      "source": {
+        "type": "livret",
+        "page": 23
+      },
+      "liste": 84
+    },
+    {
+      "id": "P3-01",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Que signifie être citoyen d'un État ?",
+      "choix": [
+        "Habiter dans cet État depuis un an",
+        "Payer des impôts dans cet État",
+        "Avoir la nationalité de cet État, avec des droits et des devoirs",
+        "Être né dans la capitale de cet État"
+      ],
+      "bonne": 2,
+      "explication": "Être citoyen d'un État, c'est avoir sa nationalité, et donc des droits et des devoirs.",
+      "source": {
+        "type": "livret",
+        "page": 25
+      },
+      "liste": 103
+    },
+    {
+      "id": "P3-02",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Quel texte a été promulgué en 1804 par Napoléon Bonaparte ?",
+      "choix": [
+        "La Déclaration des droits de l'homme et du citoyen",
+        "La Constitution de la Ve République",
+        "La loi sur la laïcité",
+        "Le Code civil"
+      ],
+      "bonne": 3,
+      "explication": "Le Code civil, promulgué en 1804, définit les règles essentielles entre les personnes.",
+      "source": {
+        "type": "livret",
+        "page": 25
+      },
+      "liste": 133
+    },
+    {
+      "id": "P3-03",
+      "partie": 3,
+      "type": "qcm",
+      "question": "L'article 4 de la Déclaration de 1789 dit que « la liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui ». Qu'est-ce que cela signifie ?",
+      "choix": [
+        "On peut faire ce que l'on veut, tant que cela ne gêne pas les autres",
+        "On peut tout faire, sans aucune limite",
+        "On doit demander l'autorisation de l'État pour agir",
+        "Seuls les citoyens français sont libres"
+      ],
+      "bonne": 0,
+      "explication": "La liberté de choix permet de décider de son mode de vie, dans les limites de la loi et sans nuire aux autres.",
+      "source": {
+        "type": "livret",
+        "page": 26
+      },
+      "liste": 99
+    },
+    {
+      "id": "P3-04",
+      "partie": 3,
+      "type": "qcm",
+      "question": "En France, peut-on adhérer à un parti politique ?",
+      "choix": [
+        "Non, c'est réservé aux élus",
+        "Oui, librement et sans condition",
+        "Oui, avec l'accord du préfet",
+        "Oui, mais seulement après 25 ans"
+      ],
+      "bonne": 1,
+      "explication": "Tout individu est libre d'adhérer à un parti politique sans condition.",
+      "source": {
+        "type": "livret",
+        "page": 26
+      },
+      "liste": 63
+    },
+    {
+      "id": "P3-05",
+      "partie": 3,
+      "type": "qcm",
+      "question": "La liberté d'expression sur les réseaux sociaux en France est :",
+      "choix": [
+        "totale : on peut tout publier",
+        "interdite pour les étrangers",
+        "protégée par la loi, mais les contenus qui incitent à la haine ou à la violence sont interdits",
+        "réservée aux journalistes"
+      ],
+      "bonne": 2,
+      "explication": "La liberté d'expression s'exerce dans les limites fixées par la loi : aucun appel à la violence, aucune insulte ni menace.",
+      "source": {
+        "type": "livret",
+        "page": 26
+      },
+      "liste": 6
+    },
+    {
+      "id": "P3-06",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Que garantit la liberté de la presse ?",
+      "choix": [
+        "Les journaux doivent être validés par le Gouvernement",
+        "Les journalistes peuvent publier des propos diffamatoires",
+        "Seule la presse publique est autorisée",
+        "Les journalistes peuvent informer librement, y compris en critiquant les institutions"
+      ],
+      "bonne": 3,
+      "explication": "La presse est libre (article 11 de la Déclaration de 1789), mais encadrée par la loi : pas de diffamation ni d'incitation aux crimes.",
+      "source": {
+        "type": "livret",
+        "page": 27
+      },
+      "liste": 101
+    },
+    {
+      "id": "P3-07",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Que permet la liberté de circulation ?",
+      "choix": [
+        "Circuler librement en France et dans l'Union européenne",
+        "Conduire sans permis",
+        "Entrer dans n'importe quel pays sans visa",
+        "Ne jamais présenter de pièce d'identité"
+      ],
+      "bonne": 0,
+      "explication": "Tout citoyen est libre de circuler sur le territoire français et dans l'Union européenne, et d'entrer et de sortir du territoire.",
+      "source": {
+        "type": "livret",
+        "page": 27
+      },
+      "liste": 102
+    },
+    {
+      "id": "P3-08",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Une adolescente de 15 ans part en voyage à l'étranger sans ses parents. De quoi a-t-elle besoin ?",
+      "choix": [
+        "De rien, elle est libre",
+        "D'une autorisation de sortie du territoire",
+        "D'une carte d'électeur",
+        "D'un permis de séjour"
+      ],
+      "bonne": 1,
+      "explication": "Les mineurs qui voyagent sans leurs parents doivent avoir une autorisation de sortie du territoire.",
+      "source": {
+        "type": "livret",
+        "page": 27
+      },
+      "situation": true
+    },
+    {
+      "id": "P3-09",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Un voisin te photographie chez toi, sans ton accord, et publie la photo. Que peux-tu faire ?",
+      "choix": [
+        "Rien, c'est permis",
+        "Seulement lui écrire une lettre",
+        "Porter plainte auprès de la police ou de la gendarmerie",
+        "Publier une photo de lui en retour"
+      ],
+      "bonne": 2,
+      "explication": "Il est interdit de photographier une personne sans son autorisation dans un lieu privé. En cas d'atteinte à la vie privée, tu peux porter plainte.",
+      "source": {
+        "type": "livret",
+        "page": 28
+      },
+      "situation": true
+    },
+    {
+      "id": "P3-10",
+      "partie": 3,
+      "type": "qcm",
+      "question": "L'employeur d'un salarié demande à son médecin de lui montrer son dossier médical. Le médecin peut-il le faire ?",
+      "choix": [
+        "Oui, l'employeur paie le salaire",
+        "Oui, si c'est par écrit",
+        "Oui, après un an de contrat",
+        "Non, pas sans l'accord du patient : c'est le secret médical"
+      ],
+      "bonne": 3,
+      "explication": "Un médecin ne peut pas révéler le dossier médical d'une personne sans son consentement.",
+      "source": {
+        "type": "livret",
+        "page": 28
+      },
+      "situation": true
+    },
+    {
+      "id": "P3-11",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Une entreprise fait travailler une personne sans jamais la payer. De quoi s'agit-il ?",
+      "choix": [
+        "D'une atteinte à la dignité humaine",
+        "D'un stage normal",
+        "D'un contrat de bénévolat autorisé",
+        "D'une simple erreur de gestion"
+      ],
+      "bonne": 0,
+      "explication": "Une personne employée par une entreprise et non rémunérée est dans une situation d'atteinte à la dignité.",
+      "source": {
+        "type": "livret",
+        "page": 28
+      },
+      "liste": 108,
+      "situation": true
+    },
+    {
+      "id": "P3-12",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Depuis le 8 mars 2024, quelle liberté est inscrite dans la Constitution ?",
+      "choix": [
+        "La liberté de ne pas payer d'impôts",
+        "La liberté de recourir à l'interruption volontaire de grossesse (IVG)",
+        "La liberté de vote à 16 ans",
+        "La liberté de porter une arme"
+      ],
+      "bonne": 1,
+      "explication": "Une femme enceinte, même mineure, peut demander une IVG dans les conditions fixées par la loi.",
+      "source": {
+        "type": "livret",
+        "page": 29
+      },
+      "liste": 236
+    },
+    {
+      "id": "P3-13",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Quel droit protège une personne contre une arrestation arbitraire ?",
+      "choix": [
+        "Le droit de grève",
+        "Le droit de propriété",
+        "Le droit à la sûreté",
+        "Le droit d'association"
+      ],
+      "bonne": 2,
+      "explication": "Le droit à la sûreté interdit d'arrêter ou d'enfermer quelqu'un sans raison légale ; toute privation de liberté est contrôlée par un juge.",
+      "source": {
+        "type": "livret",
+        "page": 29
+      },
+      "liste": 105
+    },
+    {
+      "id": "P3-14",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Une personne est placée en garde à vue. Quel est l'un de ses droits ?",
+      "choix": [
+        "Partir quand elle le souhaite",
+        "Choisir le policier qui l'interroge",
+        "Refuser de donner son nom sans conséquence",
+        "Être assistée par un avocat"
+      ],
+      "bonne": 3,
+      "explication": "La personne est informée des motifs et de ses droits : garder le silence, être assistée par un avocat, prévenir un proche.",
+      "source": {
+        "type": "livret",
+        "page": 29
+      },
+      "liste": 110,
+      "situation": true
+    },
+    {
+      "id": "P3-15",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Quelle aide permet aux personnes qui ont peu de moyens d'avoir un avocat ?",
+      "choix": [
+        "L'aide juridictionnelle",
+        "La carte Vitale",
+        "Le RSA",
+        "L'allocation logement"
+      ],
+      "bonne": 0,
+      "explication": "L'aide juridictionnelle est une aide financière de l'État pour être accompagné par un avocat lors d'un procès.",
+      "source": {
+        "type": "livret",
+        "page": 30
+      },
+      "liste": 227
+    },
+    {
+      "id": "P3-16",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Une personne pense avoir été victime de discrimination de la part d'une administration. À qui peut-elle s'adresser ?",
+      "choix": [
+        "Au Conseil constitutionnel",
+        "Au Défenseur des droits",
+        "Au président du Sénat",
+        "À la Banque de France"
+      ],
+      "bonne": 1,
+      "explication": "Le Défenseur des droits, autorité indépendante créée en 2011, intervient en cas de litige avec une administration, de discrimination ou d'atteinte aux droits.",
+      "source": {
+        "type": "livret",
+        "page": 30
+      },
+      "liste": 78,
+      "situation": true
+    },
+    {
+      "id": "P3-17",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Une association veut organiser une manifestation dans la rue. Que doit-elle faire ?",
+      "choix": [
+        "Rien, aucune démarche n'est prévue",
+        "Obtenir l'accord de chaque habitant",
+        "La déclarer à l'avance auprès de l'administration",
+        "Demander l'autorisation au Président"
+      ],
+      "bonne": 2,
+      "explication": "Pour éviter les troubles à l'ordre public, une manifestation doit être déclarée, avec son parcours et ses organisateurs.",
+      "source": {
+        "type": "livret",
+        "page": 31
+      },
+      "situation": true
+    },
+    {
+      "id": "P3-18",
+      "partie": 3,
+      "type": "qcm",
+      "question": "La liberté d'association, reconnue par la loi de 1901, c'est :",
+      "choix": [
+        "l'obligation d'adhérer à une association",
+        "le droit de créer une entreprise sans impôts",
+        "l'interdiction des associations religieuses",
+        "le droit de créer une association ou d'en rejoindre une"
+      ],
+      "bonne": 3,
+      "explication": "La loi du 1er juillet 1901 reconnaît ce droit. Une association qui ne respecte pas les principes républicains peut être dissoute.",
+      "source": {
+        "type": "livret",
+        "page": 31
+      },
+      "liste": 5
+    },
+    {
+      "id": "P3-19",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Quelle est l'infraction la plus grave ?",
+      "choix": [
+        "Le crime",
+        "Le délit",
+        "La contravention",
+        "L'amende"
+      ],
+      "bonne": 0,
+      "explication": "Il y a trois catégories : contraventions, délits, crimes. Les crimes (meurtre, viol, terrorisme…) sont jugés par la cour d'assises ou la cour criminelle.",
+      "source": {
+        "type": "livret",
+        "page": 33
+      },
+      "liste": 128
+    },
+    {
+      "id": "P3-20",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Un excès de vitesse est :",
+      "choix": [
+        "un crime jugé par la cour d'assises",
+        "une contravention, punie d'une amende",
+        "un délit puni de 10 ans de prison",
+        "autorisé la nuit"
+      ],
+      "bonne": 1,
+      "explication": "Les contraventions sont les infractions les moins graves ; elles sont jugées par le tribunal de police.",
+      "source": {
+        "type": "livret",
+        "page": 32
+      },
+      "liste": 121
+    },
+    {
+      "id": "P3-21",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Une personne est privée de ses droits civiques et politiques pendant 5 ans après une condamnation. Pendant 5 ans…",
+      "choix": [
+        "elle ne peut plus travailler",
+        "elle ne peut plus quitter sa commune",
+        "elle ne peut ni voter ni se présenter à une élection",
+        "elle perd automatiquement sa nationalité"
+      ],
+      "bonne": 2,
+      "explication": "Certaines condamnations graves entraînent la privation des droits civiques : la personne ne peut plus voter ni être candidate pendant plusieurs années.",
+      "source": {
+        "type": "livret",
+        "page": 33
+      },
+      "liste": 132
+    },
+    {
+      "id": "P3-22",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Peut-on brûler publiquement un drapeau français ?",
+      "choix": [
+        "Oui, c'est la liberté d'expression",
+        "Oui, sauf le 14 juillet",
+        "Oui, s'il nous appartient",
+        "Non, l'outrage au drapeau tricolore est puni par la loi"
+      ],
+      "bonne": 3,
+      "explication": "Le Code pénal sanctionne l'outrage au drapeau tricolore ou à l'hymne national, notamment lors d'une manifestation publique.",
+      "source": {
+        "type": "livret",
+        "page": 33
+      },
+      "liste": 11
+    },
+    {
+      "id": "P3-23",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Lors d'un contrôle, une personne refuse d'obéir à l'ordre d'un policier. Que risque-t-elle ?",
+      "choix": [
+        "Une sanction pénale : c'est un délit",
+        "Rien, ce n'est pas interdit",
+        "Seulement un avertissement oral",
+        "Une simple amende de stationnement"
+      ],
+      "bonne": 0,
+      "explication": "Le refus d'obéir à un ordre d'un policier ou d'un gendarme est un délit.",
+      "source": {
+        "type": "livret",
+        "page": 33
+      },
+      "situation": true
+    },
+    {
+      "id": "P3-24",
+      "partie": 3,
+      "type": "qcm",
+      "question": "En France, est-il obligatoire de voter ?",
+      "choix": [
+        "Oui, sous peine d'amende",
+        "Non, mais c'est un devoir civique important",
+        "Oui, pour l'élection présidentielle seulement",
+        "Non, et c'est déconseillé"
+      ],
+      "bonne": 1,
+      "explication": "Le vote n'est pas obligatoire, contrairement à certains pays, mais il assure la légitimité des représentants élus.",
+      "source": {
+        "type": "livret",
+        "page": 34
+      },
+      "liste": 51
+    },
+    {
+      "id": "P3-25",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Le candidat pour lequel tu as voté a perdu l'élection. Que dois-tu faire ?",
+      "choix": [
+        "Refuser d'obéir aux nouveaux élus",
+        "Demander un nouveau vote au maire",
+        "Respecter le résultat, qui s'impose à tous",
+        "Ne plus payer ses impôts"
+      ],
+      "bonne": 2,
+      "explication": "Le respect des résultats électoraux est un principe essentiel de la démocratie et de l'État de droit.",
+      "source": {
+        "type": "livret",
+        "page": 34
+      },
+      "situation": true
+    },
+    {
+      "id": "P3-26",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Tu as 19 ans, tu travailles et tu n'es plus rattachée au foyer fiscal de tes parents. Dois-tu déclarer tes revenus ?",
+      "choix": [
+        "Non, seulement à partir de 25 ans",
+        "Non, seulement si on le demande",
+        "Oui, une fois tous les cinq ans",
+        "Oui, chaque année"
+      ],
+      "bonne": 3,
+      "explication": "Toute personne majeure résidant en France et non rattachée au foyer fiscal de ses parents doit déclarer chaque année tous ses revenus.",
+      "source": {
+        "type": "livret",
+        "page": 34
+      },
+      "liste": 117,
+      "situation": true
+    },
+    {
+      "id": "P3-27",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Ton fils vient d'avoir 16 ans et il est français. Que doit-il faire ?",
+      "choix": [
+        "Se faire recenser à la mairie, pour la Journée Défense et Citoyenneté",
+        "S'inscrire au service militaire obligatoire",
+        "Voter aux prochaines élections",
+        "Demander une carte de séjour"
+      ],
+      "bonne": 0,
+      "explication": "Dès 16 ans, les Français doivent se faire recenser à la mairie pour participer à la Journée Défense et Citoyenneté (JDC).",
+      "source": {
+        "type": "livret",
+        "page": 35
+      },
+      "situation": true
+    },
+    {
+      "id": "P3-28",
+      "partie": 3,
+      "type": "qcm",
+      "question": "Tu es témoin d'un accident grave. Que dois-tu faire ?",
+      "choix": [
+        "Partir, ce n'est pas mon affaire",
+        "Porter secours ou prévenir les secours, sans te mettre en danger",
+        "Filmer la scène et la publier",
+        "Attendre que quelqu'un d'autre agisse"
+      ],
+      "bonne": 1,
+      "explication": "C'est le devoir d'assistance à personne en danger. La non-assistance à personne en danger est un délit.",
+      "source": {
+        "type": "livret",
+        "page": 36
+      },
+      "liste": 118,
+      "situation": true
+    },
+    {
+      "id": "P4-01",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quel roi a unifié plusieurs royaumes francs et adopté la religion chrétienne ?",
+      "choix": [
+        "Louis XIV",
+        "Henri IV",
+        "Clovis",
+        "Louis XVI"
+      ],
+      "bonne": 2,
+      "explication": "Clovis (466-511) unifie plusieurs royaumes francs : une étape importante dans la construction de l'unité du territoire.",
+      "source": {
+        "type": "livret",
+        "page": 39
+      }
+    },
+    {
+      "id": "P4-02",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Dans quelle ville les rois de France étaient-ils couronnés ?",
+      "choix": [
+        "À Paris",
+        "À Versailles",
+        "À Orléans",
+        "À Reims"
+      ],
+      "bonne": 3,
+      "explication": "Sous l'Ancien Régime, les rois sont couronnés à la cathédrale de Reims.",
+      "source": {
+        "type": "livret",
+        "page": 39
+      },
+      "liste": 141
+    },
+    {
+      "id": "P4-03",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quel château, près de Paris, symbolise le pouvoir royal de Louis XIV ?",
+      "choix": [
+        "Le château de Versailles",
+        "Le château de Chambord",
+        "Le château de Fontainebleau",
+        "Le château de Vincennes"
+      ],
+      "bonne": 0,
+      "explication": "Louis XIV, le « Roi-Soleil », règne de 1643 à 1715 et fait construire le château de Versailles.",
+      "source": {
+        "type": "livret",
+        "page": 39
+      },
+      "liste": 174
+    },
+    {
+      "id": "P4-04",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Qui était Molière ?",
+      "choix": [
+        "Un roi de France",
+        "Un auteur de théâtre et comédien du XVIIe siècle",
+        "Un peintre impressionniste",
+        "Un général de la Révolution"
+      ],
+      "bonne": 1,
+      "explication": "Molière a vécu sous Louis XIV. Il est très connu pour ses comédies, comme « L'Avare » et « Le Bourgeois gentilhomme ».",
+      "source": {
+        "type": "livret",
+        "page": 39
+      },
+      "liste": 182
+    },
+    {
+      "id": "P4-05",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quel philosophe des Lumières a dénoncé l'esclavage ?",
+      "choix": [
+        "Napoléon Bonaparte",
+        "Louis XIV",
+        "Montesquieu",
+        "Clovis"
+      ],
+      "bonne": 2,
+      "explication": "Les philosophes des Lumières (Rousseau, Voltaire, Diderot, Montesquieu…) combattent pour la tolérance ; Montesquieu dénonce l'esclavage.",
+      "source": {
+        "type": "livret",
+        "page": 39
+      },
+      "liste": 167
+    },
+    {
+      "id": "P4-06",
+      "partie": 4,
+      "type": "qcm",
+      "question": "En quelle année a commencé la Révolution française ?",
+      "choix": [
+        "1792",
+        "1804",
+        "1815",
+        "1789"
+      ],
+      "bonne": 3,
+      "explication": "Le 14 juillet 1789, les Parisiens prennent la Bastille : c'est le début de la Révolution française.",
+      "source": {
+        "type": "livret",
+        "page": 40
+      },
+      "liste": 143
+    },
+    {
+      "id": "P4-07",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quel roi de France a été guillotiné pendant la Révolution ?",
+      "choix": [
+        "Louis XVI",
+        "Louis XIV",
+        "Henri IV",
+        "Louis XVIII"
+      ],
+      "bonne": 0,
+      "explication": "Renversé le 10 août 1792 puis jugé, Louis XVI est guillotiné place de la Concorde en 1793.",
+      "source": {
+        "type": "livret",
+        "page": 40
+      },
+      "liste": 142
+    },
+    {
+      "id": "P4-08",
+      "partie": 4,
+      "type": "qcm",
+      "question": "En quelle année Napoléon Ier est-il devenu empereur ?",
+      "choix": [
+        "1789",
+        "1804",
+        "1799",
+        "1815"
+      ],
+      "bonne": 1,
+      "explication": "Napoléon Bonaparte prend le pouvoir en 1799, puis devient empereur en 1804 : c'est le Premier Empire.",
+      "source": {
+        "type": "livret",
+        "page": 41
+      },
+      "liste": 144
+    },
+    {
+      "id": "P4-09",
+      "partie": 4,
+      "type": "qcm",
+      "question": "En quelle année l'esclavage a-t-il été aboli en France ?",
+      "choix": [
+        "1789",
+        "1905",
+        "1848",
+        "1945"
+      ],
+      "bonne": 2,
+      "explication": "L'esclavage est aboli en 1848, sous la Deuxième République.",
+      "source": {
+        "type": "livret",
+        "page": 42
+      },
+      "liste": 159
+    },
+    {
+      "id": "P4-10",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Qui a rédigé le décret qui abolit l'esclavage en 1848 ?",
+      "choix": [
+        "Victor Hugo",
+        "Jules Ferry",
+        "Napoléon III",
+        "Victor Schoelcher"
+      ],
+      "bonne": 3,
+      "explication": "Victor Schoelcher, sous-secrétaire d'État chargé des colonies, rédige le décret qui met fin à l'esclavage.",
+      "source": {
+        "type": "livret",
+        "page": 42
+      },
+      "liste": 160
+    },
+    {
+      "id": "P4-11",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quelle œuvre a été écrite par Victor Hugo ?",
+      "choix": [
+        "Les Misérables",
+        "L'Avare",
+        "Les Fleurs du mal",
+        "L'Étranger"
+      ],
+      "bonne": 0,
+      "explication": "Victor Hugo (1802-1885) a écrit « Les Misérables » et « Notre-Dame de Paris ». Il s'est engagé contre la peine de mort.",
+      "source": {
+        "type": "livret",
+        "page": 42
+      },
+      "liste": 168
+    },
+    {
+      "id": "P4-12",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Qui a rendu l'école publique gratuite, laïque et obligatoire ?",
+      "choix": [
+        "Napoléon Ier",
+        "Jules Ferry",
+        "Charles de Gaulle",
+        "Louis XIV"
+      ],
+      "bonne": 1,
+      "explication": "Les lois de Jules Ferry rendent l'école publique gratuite en 1881, puis laïque et obligatoire en 1882.",
+      "source": {
+        "type": "livret",
+        "page": 43
+      },
+      "liste": 149
+    },
+    {
+      "id": "P4-13",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Le 11 novembre est un jour férié. Que commémore-t-il ?",
+      "choix": [
+        "La fin de la Seconde Guerre mondiale",
+        "La prise de la Bastille",
+        "L'armistice de 1918, qui met fin à la Première Guerre mondiale",
+        "La fête du Travail"
+      ],
+      "bonne": 2,
+      "explication": "Le 11 novembre commémore l'armistice, la victoire, la paix, et rend hommage à tous les morts pour la France.",
+      "source": {
+        "type": "livret",
+        "page": 43
+      },
+      "liste": 158
+    },
+    {
+      "id": "P4-14",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quand a eu lieu la Seconde Guerre mondiale ?",
+      "choix": [
+        "De 1914 à 1918",
+        "De 1870 à 1871",
+        "De 1954 à 1962",
+        "De 1939 à 1945"
+      ],
+      "bonne": 3,
+      "explication": "Déclenchée par Adolf Hitler, la Seconde Guerre mondiale a fait plus de 50 millions de morts, en majorité des civils.",
+      "source": {
+        "type": "livret",
+        "page": 43
+      },
+      "liste": 152
+    },
+    {
+      "id": "P4-15",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Qu'est-ce que la Shoah ?",
+      "choix": [
+        "L'extermination de millions de Juifs par les nazis",
+        "Une bataille de la Première Guerre mondiale",
+        "Un traité de paix européen",
+        "Une loi sur la laïcité"
+      ],
+      "bonne": 0,
+      "explication": "Pendant la Seconde Guerre mondiale, les nazis exterminent des millions de Juifs : c'est la Shoah.",
+      "source": {
+        "type": "livret",
+        "page": 43
+      },
+      "liste": 147
+    },
+    {
+      "id": "P4-16",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Qui a unifié la Résistance française pendant la Seconde Guerre mondiale ?",
+      "choix": [
+        "Philippe Pétain",
+        "Jean Moulin",
+        "Georges Clemenceau",
+        "Napoléon III"
+      ],
+      "bonne": 1,
+      "explication": "Missionné par le général de Gaulle, Jean Moulin unifie la Résistance ; il sera arrêté et torturé à mort par les nazis.",
+      "source": {
+        "type": "livret",
+        "page": 44
+      },
+      "liste": 157
+    },
+    {
+      "id": "P4-17",
+      "partie": 4,
+      "type": "qcm",
+      "question": "De quand date l'appel à la résistance du général de Gaulle ?",
+      "choix": [
+        "Du 14 juillet 1789",
+        "Du 8 mai 1945",
+        "Du 18 juin 1940",
+        "Du 11 novembre 1918"
+      ],
+      "bonne": 2,
+      "explication": "Son appel sur la radio britannique (BBC), le 18 juin 1940, marque le début de la Résistance.",
+      "source": {
+        "type": "livret",
+        "page": 44
+      },
+      "liste": 146
+    },
+    {
+      "id": "P4-18",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Dans quelle région les Alliés ont-ils débarqué le 6 juin 1944 ?",
+      "choix": [
+        "En Bretagne",
+        "En Provence",
+        "En Alsace",
+        "En Normandie"
+      ],
+      "bonne": 3,
+      "explication": "Le débarquement des Alliés en Normandie, le 6 juin 1944, ouvre la libération de la France.",
+      "source": {
+        "type": "livret",
+        "page": 44
+      },
+      "liste": 140
+    },
+    {
+      "id": "P4-19",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Que célèbre-t-on le 8 mai ?",
+      "choix": [
+        "La fin de la Seconde Guerre mondiale en Europe, en 1945",
+        "La fin de la Première Guerre mondiale",
+        "La fête de l'Europe",
+        "La fête du Travail"
+      ],
+      "bonne": 0,
+      "explication": "L'Allemagne capitule le 8 mai 1945. Ce jour férié commémore la fin de la Seconde Guerre mondiale.",
+      "source": {
+        "type": "livret",
+        "page": 44
+      },
+      "liste": 155
+    },
+    {
+      "id": "P4-20",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Pourquoi l'année 1958 est-elle importante pour la France ?",
+      "choix": [
+        "C'est la fin de la monarchie",
+        "C'est le début de la Ve République",
+        "C'est l'entrée dans l'euro",
+        "C'est l'abolition de la peine de mort"
+      ],
+      "bonne": 1,
+      "explication": "La Constitution de la Ve République, adoptée par référendum le 28 septembre 1958, est promulguée le 4 octobre 1958.",
+      "source": {
+        "type": "livret",
+        "page": 45
+      },
+      "liste": 137
+    },
+    {
+      "id": "P4-21",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Qui a été le premier Président de la Ve République ?",
+      "choix": [
+        "François Mitterrand",
+        "Georges Pompidou",
+        "Charles de Gaulle",
+        "Jacques Chirac"
+      ],
+      "bonne": 2,
+      "explication": "Le général de Gaulle, rappelé au pouvoir en 1958, devient le premier Président de la Ve République.",
+      "source": {
+        "type": "livret",
+        "page": 45
+      },
+      "liste": 134
+    },
+    {
+      "id": "P4-22",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quel pays a été une colonie française ?",
+      "choix": [
+        "Le Brésil",
+        "Le Japon",
+        "L'Argentine",
+        "L'Algérie"
+      ],
+      "bonne": 3,
+      "explication": "L'empire colonial français s'étendait notamment en Afrique (Algérie, Maroc, Tunisie, Madagascar…) et en Asie (Indochine).",
+      "source": {
+        "type": "livret",
+        "page": 45
+      },
+      "liste": 148
+    },
+    {
+      "id": "P4-23",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Simone Veil est une figure importante de l'histoire française. Elle a notamment :",
+      "choix": [
+        "porté la loi de 1975 qui dépénalise l'avortement",
+        "écrit La Marseillaise",
+        "fondé la Ve République",
+        "aboli l'esclavage"
+      ],
+      "bonne": 0,
+      "explication": "Ministre de la Santé, Simone Veil a présenté et soutenu la loi du 17 janvier 1975 sur l'avortement.",
+      "source": {
+        "type": "livret",
+        "page": 46
+      },
+      "liste": 139
+    },
+    {
+      "id": "P4-24",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Sous quel président la peine de mort a-t-elle été abolie, en 1981 ?",
+      "choix": [
+        "Charles de Gaulle",
+        "François Mitterrand",
+        "Valéry Giscard d'Estaing",
+        "Jacques Chirac"
+      ],
+      "bonne": 1,
+      "explication": "Robert Badinter, ministre de la Justice de François Mitterrand, a soutenu l'abolition totale de la peine de mort en 1981.",
+      "source": {
+        "type": "livret",
+        "page": 46
+      },
+      "liste": 154
+    },
+    {
+      "id": "P4-25",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Qui assure l'intérim si le Président de la République meurt pendant son mandat ?",
+      "choix": [
+        "Le Premier ministre",
+        "Le président de l'Assemblée nationale",
+        "Le président du Sénat",
+        "Le ministre de l'Intérieur"
+      ],
+      "bonne": 2,
+      "explication": "Le président du Sénat remplace le Président jusqu'à la fin de l'élection organisée en urgence. Georges Pompidou est le seul président de la Ve République mort pendant son mandat.",
+      "source": {
+        "type": "livret",
+        "page": 47
+      },
+      "liste": 70
+    },
+    {
+      "id": "P4-26",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Qui était Marie Curie ?",
+      "choix": [
+        "Une reine de France",
+        "Une chanteuse populaire",
+        "Une résistante parachutée en 1944",
+        "Une physicienne, deux fois prix Nobel"
+      ],
+      "bonne": 3,
+      "explication": "Née en Pologne et naturalisée, Marie Curie a découvert la radioactivité avec Pierre Curie et Henri Becquerel. Elle est inhumée au Panthéon.",
+      "source": {
+        "type": "livret",
+        "page": 48
+      },
+      "liste": 171
+    },
+    {
+      "id": "P4-27",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quelle est la population approximative de la France en 2025 ?",
+      "choix": [
+        "Environ 68 millions d'habitants",
+        "Environ 45 millions d'habitants",
+        "Environ 90 millions d'habitants",
+        "Environ 120 millions d'habitants"
+      ],
+      "bonne": 0,
+      "explication": "En 2025, la France compte 68,6 millions d'habitants, en métropole et outre-mer.",
+      "source": {
+        "type": "livret",
+        "page": 49
+      },
+      "liste": 205
+    },
+    {
+      "id": "P4-28",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quelle mer se situe entre la France et l'Angleterre ?",
+      "choix": [
+        "La mer Méditerranée",
+        "La Manche",
+        "La mer Baltique",
+        "La mer Noire"
+      ],
+      "bonne": 1,
+      "explication": "La France métropolitaine a des côtes sur la Manche, la mer du Nord, l'océan Atlantique et la mer Méditerranée.",
+      "source": {
+        "type": "livret",
+        "page": 49
+      },
+      "liste": 202
+    },
+    {
+      "id": "P4-29",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quelle ville fait partie des plus grandes villes de France ?",
+      "choix": [
+        "Brest",
+        "Limoges",
+        "Toulouse",
+        "Dijon"
+      ],
+      "bonne": 2,
+      "explication": "Au 1er janvier 2025, les plus grandes villes sont Paris, Lyon, Lille, Marseille, Toulouse, Bordeaux, Nantes, Nice et Strasbourg.",
+      "source": {
+        "type": "livret",
+        "page": 49
+      },
+      "liste": 194
+    },
+    {
+      "id": "P4-30",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quelle organisation a été créée en 1945, après la Seconde Guerre mondiale ?",
+      "choix": [
+        "L'Union européenne",
+        "L'OTAN",
+        "Le G20",
+        "L'Organisation des Nations unies (ONU)"
+      ],
+      "bonne": 3,
+      "explication": "L'ONU a été créée en 1945 pour maintenir la paix et la sécurité internationales. La France est membre permanent de son Conseil de sécurité.",
+      "source": {
+        "type": "livret",
+        "page": 49
+      },
+      "liste": 163
+    },
+    {
+      "id": "P4-31",
+      "partie": 4,
+      "type": "qcm",
+      "question": "D'où décollent les fusées Ariane ?",
+      "choix": [
+        "De Kourou, en Guyane",
+        "De Toulouse",
+        "De Marseille",
+        "De Brest"
+      ],
+      "bonne": 0,
+      "explication": "Le pas de tir de Kourou, en Guyane, permet à la France de jouer un rôle central dans l'accès européen à l'espace.",
+      "source": {
+        "type": "livret",
+        "page": 50
+      },
+      "liste": 200
+    },
+    {
+      "id": "P4-32",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quelle est la plus haute montagne de France ?",
+      "choix": [
+        "Le Puy de Dôme",
+        "Le Mont-Blanc",
+        "Le Mont Ventoux",
+        "Le Pic du Midi"
+      ],
+      "bonne": 1,
+      "explication": "Le Mont-Blanc (4 810 m), dans les Alpes, est la plus haute montagne de France et d'Europe.",
+      "source": {
+        "type": "livret",
+        "page": 51
+      },
+      "liste": 197
+    },
+    {
+      "id": "P4-33",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quelle chaîne de montagnes sépare la France de l'Italie ?",
+      "choix": [
+        "Les Pyrénées",
+        "Les Vosges",
+        "Les Alpes",
+        "Le Jura"
+      ],
+      "bonne": 2,
+      "explication": "Les Alpes séparent la France de l'Italie ; les Pyrénées se situent entre la France et l'Espagne.",
+      "source": {
+        "type": "livret",
+        "page": 51
+      },
+      "liste": 181
+    },
+    {
+      "id": "P4-34",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quel fleuve traverse Paris ?",
+      "choix": [
+        "La Loire",
+        "Le Rhône",
+        "La Garonne",
+        "La Seine"
+      ],
+      "bonne": 3,
+      "explication": "La Seine traverse Paris ; la Loire est le plus long fleuve français.",
+      "source": {
+        "type": "livret",
+        "page": 51
+      },
+      "liste": 215
+    },
+    {
+      "id": "P4-35",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quelle île française est située dans l'océan Indien ?",
+      "choix": [
+        "La Réunion",
+        "La Martinique",
+        "La Guadeloupe",
+        "La Corse"
+      ],
+      "bonne": 0,
+      "explication": "Sur l'île de la Réunion se trouve le Piton de la Fournaise, l'un des volcans les plus actifs au monde.",
+      "source": {
+        "type": "livret",
+        "page": 51
+      },
+      "liste": 198
+    },
+    {
+      "id": "P4-36",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quel territoire français a une frontière avec le Brésil ?",
+      "choix": [
+        "La Martinique",
+        "La Guyane",
+        "Mayotte",
+        "La Nouvelle-Calédonie"
+      ],
+      "bonne": 1,
+      "explication": "La Guyane, en Amérique latine, est entourée du Brésil et du Suriname. Elle abrite la plus grande forêt de France.",
+      "source": {
+        "type": "livret",
+        "page": 52
+      },
+      "liste": 199
+    },
+    {
+      "id": "P4-37",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Où peut-on voir des peintures préhistoriques en France ?",
+      "choix": [
+        "Au château de Versailles",
+        "Au Mont-Saint-Michel",
+        "Dans la grotte de Lascaux, en Dordogne",
+        "À la tour Eiffel"
+      ],
+      "bonne": 2,
+      "explication": "La grotte de Lascaux conserve des peintures rupestres datant de 18 000 à 15 000 ans avant Jésus-Christ.",
+      "source": {
+        "type": "livret",
+        "page": 52
+      },
+      "liste": 175
+    },
+    {
+      "id": "P4-38",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Pendant quelles journées peut-on visiter gratuitement des lieux culturels, chaque année en septembre ?",
+      "choix": [
+        "La Fête de la musique",
+        "Les Journées de l'Europe",
+        "La Nuit des étoiles",
+        "Les Journées du patrimoine"
+      ],
+      "bonne": 3,
+      "explication": "Créées en France en 1984, les Journées du patrimoine ouvrent de nombreux lieux habituellement fermés au public.",
+      "source": {
+        "type": "livret",
+        "page": 53
+      },
+      "liste": 177
+    },
+    {
+      "id": "P4-39",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Dans quel musée parisien est exposée La Joconde ?",
+      "choix": [
+        "Au musée du Louvre",
+        "Au musée d'Orsay",
+        "Au Centre Pompidou",
+        "Au musée Rodin"
+      ],
+      "bonne": 0,
+      "explication": "La Joconde, peinte par Léonard de Vinci, est exposée au Louvre, l'un des plus grands musées d'art du monde.",
+      "source": {
+        "type": "livret",
+        "page": 54
+      },
+      "liste": 173
+    },
+    {
+      "id": "P4-40",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quel peintre a peint Les Nymphéas ?",
+      "choix": [
+        "Paul Cézanne",
+        "Claude Monet",
+        "Auguste Renoir",
+        "Eugène Delacroix"
+      ],
+      "bonne": 1,
+      "explication": "Claude Monet est connu pour « Les Nymphéas » et « Impression, soleil levant ». Il est l'un des fondateurs de l'impressionnisme.",
+      "source": {
+        "type": "livret",
+        "page": 55
+      },
+      "liste": 176
+    },
+    {
+      "id": "P4-41",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Qui était Auguste Rodin ?",
+      "choix": [
+        "Un compositeur",
+        "Un écrivain",
+        "Un sculpteur, auteur du Penseur",
+        "Un roi de France"
+      ],
+      "bonne": 2,
+      "explication": "Auguste Rodin (1840-1917) est l'un des pères de la sculpture moderne, connu pour « Le Penseur » et « L'Âge d'airain ».",
+      "source": {
+        "type": "livret",
+        "page": 55
+      },
+      "liste": 189
+    },
+    {
+      "id": "P4-42",
+      "partie": 4,
+      "type": "qcm",
+      "question": "À quelle occasion a été construite la tour Eiffel ?",
+      "choix": [
+        "Pour les Jeux olympiques de 1924",
+        "Pour la fin de la Première Guerre mondiale",
+        "Pour le couronnement de Napoléon",
+        "Pour l'Exposition universelle de 1889"
+      ],
+      "bonne": 3,
+      "explication": "Conçue par l'ingénieur Gustave Eiffel, elle attire plus de 7 millions de visiteurs chaque année.",
+      "source": {
+        "type": "livret",
+        "page": 56
+      },
+      "liste": 180
+    },
+    {
+      "id": "P4-43",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quel monument historique se trouve sur un îlot en Normandie ?",
+      "choix": [
+        "L'abbaye du Mont-Saint-Michel",
+        "Le Palais des Papes",
+        "Le château de Versailles",
+        "La cathédrale de Reims"
+      ],
+      "bonne": 0,
+      "explication": "Le Mont-Saint-Michel, inscrit au patrimoine mondial de l'UNESCO, est l'un des sites les plus visités de France.",
+      "source": {
+        "type": "livret",
+        "page": 56
+      },
+      "liste": 193
+    },
+    {
+      "id": "P4-44",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Que symbolise le 1er mai ?",
+      "choix": [
+        "La fête nationale",
+        "La fête du Travail",
+        "La fin de la guerre",
+        "La fête de la musique"
+      ],
+      "bonne": 1,
+      "explication": "Le 1er mai, férié depuis 1947, est la fête du Travail. On y offre traditionnellement du muguet.",
+      "source": {
+        "type": "livret",
+        "page": 58
+      },
+      "liste": 178
+    },
+    {
+      "id": "P4-45",
+      "partie": 4,
+      "type": "qcm",
+      "question": "Quel plat est une spécialité de la cuisine française ?",
+      "choix": [
+        "La paella",
+        "Les sushis",
+        "Le pot-au-feu",
+        "La pizza"
+      ],
+      "bonne": 2,
+      "explication": "La gastronomie française compte de nombreux plats traditionnels : pot-au-feu, blanquette de veau, bœuf bourguignon…",
+      "source": {
+        "type": "livret",
+        "page": 60
+      },
+      "liste": 170
+    },
+    {
+      "id": "P5-01",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Quels travaux un locataire peut-il faire sans l'autorisation du propriétaire ?",
+      "choix": [
+        "Abattre une cloison",
+        "Agrandir le logement",
+        "Changer la toiture",
+        "Des travaux décoratifs, comme repeindre les murs"
+      ],
+      "bonne": 3,
+      "explication": "Le locataire peut faire des travaux décoratifs ; pour les autres travaux, il doit demander la permission au propriétaire.",
+      "source": {
+        "type": "livret",
+        "page": 62
+      },
+      "liste": 217
+    },
+    {
+      "id": "P5-02",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Le stationnement sur une place réservée aux personnes handicapées est :",
+      "choix": [
+        "réservé aux titulaires d'une carte « mobilité inclusion »",
+        "permis à tous pendant 10 minutes",
+        "permis la nuit",
+        "permis aux familles avec enfants"
+      ],
+      "bonne": 0,
+      "explication": "Ces places sont réservées aux personnes en situation de handicap, titulaires d'une carte « mobilité inclusion ».",
+      "source": {
+        "type": "livret",
+        "page": 63
+      },
+      "liste": 219
+    },
+    {
+      "id": "P5-03",
+      "partie": 5,
+      "type": "qcm",
+      "question": "En France, conduire une moto ou une voiture sans permis est :",
+      "choix": [
+        "une simple contravention de 35 euros",
+        "un délit, puni jusqu'à un an de prison et 15 000 euros d'amende",
+        "autorisé sur les petites routes",
+        "autorisé si le véhicule est assuré"
+      ],
+      "bonne": 1,
+      "explication": "Les comportements les plus dangereux sur la route sont des délits, très sévèrement sanctionnés.",
+      "source": {
+        "type": "livret",
+        "page": 64
+      },
+      "liste": 114
+    },
+    {
+      "id": "P5-04",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Ton enfant casse par accident la vitre de ton voisin. Qui doit réparer le dommage ?",
+      "choix": [
+        "Personne, c'est un accident",
+        "Le voisin lui-même",
+        "Toi : ta responsabilité civile est engagée",
+        "La mairie"
+      ],
+      "bonne": 2,
+      "explication": "La responsabilité civile oblige chacun à réparer les dommages causés à autrui, y compris par un enfant mineur dont il a la charge. L'assurance peut indemniser.",
+      "source": {
+        "type": "livret",
+        "page": 64
+      },
+      "situation": true
+    },
+    {
+      "id": "P5-05",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Dans lequel de ces endroits est-on autorisé à fumer ?",
+      "choix": [
+        "Dans un restaurant",
+        "Dans une gare",
+        "Dans un parc public pendant ses heures d'ouverture",
+        "Dans la rue"
+      ],
+      "bonne": 3,
+      "explication": "Fumer est interdit dans les lieux publics fermés ou couverts et, depuis le 1er juillet 2025, dans les parcs, les plages, les abribus et aux abords des écoles.",
+      "source": {
+        "type": "livret",
+        "page": 65
+      },
+      "liste": 113
+    },
+    {
+      "id": "P5-06",
+      "partie": 5,
+      "type": "qcm",
+      "question": "La vente d'alcool en France est interdite aux personnes de moins de :",
+      "choix": [
+        "18 ans",
+        "16 ans",
+        "21 ans",
+        "15 ans"
+      ],
+      "bonne": 0,
+      "explication": "Il est interdit de vendre de l'alcool aux mineurs de moins de 18 ans.",
+      "source": {
+        "type": "livret",
+        "page": 65
+      },
+      "liste": 120
+    },
+    {
+      "id": "P5-07",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Quand la Sécurité sociale a-t-elle été créée en France ?",
+      "choix": [
+        "En 1789, pendant la Révolution",
+        "En 1945, à la Libération",
+        "En 1905, avec la loi sur la laïcité",
+        "En 1981"
+      ],
+      "bonne": 1,
+      "explication": "En 1945, la volonté de solidarité nationale conduit à la création de la Sécurité sociale, financée par les cotisations et les impôts.",
+      "source": {
+        "type": "livret",
+        "page": 68
+      },
+      "liste": 12
+    },
+    {
+      "id": "P5-08",
+      "partie": 5,
+      "type": "qcm",
+      "question": "À quoi sert la carte Vitale ?",
+      "choix": [
+        "À voter",
+        "À voyager en Europe sans passeport",
+        "À justifier ses droits à l'Assurance maladie",
+        "À payer ses impôts"
+      ],
+      "bonne": 2,
+      "explication": "Chaque personne assurée reçoit une carte Vitale ; le remboursement des frais de santé est fait par la Caisse primaire d'assurance maladie (CPAM).",
+      "source": {
+        "type": "livret",
+        "page": 68
+      },
+      "liste": 232
+    },
+    {
+      "id": "P5-09",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Qu'est-ce que le tiers payant ?",
+      "choix": [
+        "Une aide pour payer son loyer",
+        "Une réduction sur les transports",
+        "Un impôt sur les médicaments",
+        "Ne pas avancer la part remboursée par l'Assurance maladie chez le professionnel de santé"
+      ],
+      "bonne": 3,
+      "explication": "Dans certains cas, les professionnels de santé pratiquent le tiers payant : le patient n'avance pas la part remboursée.",
+      "source": {
+        "type": "livret",
+        "page": 68
+      },
+      "liste": 234
+    },
+    {
+      "id": "P5-10",
+      "partie": 5,
+      "type": "qcm",
+      "question": "L'inscription à l'Assurance maladie est :",
+      "choix": [
+        "obligatoire pour tous les résidents en France",
+        "facultative",
+        "réservée aux Français",
+        "réservée aux salariés"
+      ],
+      "bonne": 0,
+      "explication": "Tous les résidents en France ont l'obligation d'être inscrits à l'Assurance maladie, selon leur situation.",
+      "source": {
+        "type": "livret",
+        "page": 68
+      },
+      "liste": 235
+    },
+    {
+      "id": "P5-11",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Quel numéro d'urgence permet d'appeler le SAMU ?",
+      "choix": [
+        "Le 17",
+        "Le 15",
+        "Le 18",
+        "Le 115"
+      ],
+      "bonne": 1,
+      "explication": "15 : SAMU · 17 : police secours · 18 : sapeurs-pompiers · 112 : urgence européen. Ces appels sont gratuits, 24 h sur 24.",
+      "source": {
+        "type": "livret",
+        "page": 69
+      },
+      "liste": 224
+    },
+    {
+      "id": "P5-12",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Quel numéro d'urgence permet d'appeler la police ?",
+      "choix": [
+        "Le 15",
+        "Le 18",
+        "Le 17",
+        "Le 119"
+      ],
+      "bonne": 2,
+      "explication": "Le 17 est le numéro de police secours.",
+      "source": {
+        "type": "livret",
+        "page": 69
+      },
+      "liste": 223
+    },
+    {
+      "id": "P5-13",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Quelle est la durée légale du temps de travail par semaine ?",
+      "choix": [
+        "39 heures",
+        "40 heures",
+        "32 heures",
+        "35 heures"
+      ],
+      "bonne": 3,
+      "explication": "Le code du travail fixe la durée légale du travail à 35 heures par semaine.",
+      "source": {
+        "type": "livret",
+        "page": 70
+      },
+      "liste": 240
+    },
+    {
+      "id": "P5-14",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Qu'est-ce que le SMIC ?",
+      "choix": [
+        "Le salaire minimum, en dessous duquel un salarié ne peut pas être payé",
+        "Une aide pour les chômeurs",
+        "Un impôt sur les salaires",
+        "Une prime de fin d'année"
+      ],
+      "bonne": 0,
+      "explication": "Le SMIC (salaire minimum de croissance) est le salaire horaire minimum garanti en France.",
+      "source": {
+        "type": "livret",
+        "page": 70
+      },
+      "liste": 238
+    },
+    {
+      "id": "P5-15",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Quelles affaires traite le conseil de prud'hommes ?",
+      "choix": [
+        "Les divorces",
+        "Les litiges entre un employeur et un salarié",
+        "Les vols",
+        "Les conflits entre voisins"
+      ],
+      "bonne": 1,
+      "explication": "En cas de litige entre un employeur et son salarié, le conseil de prud'hommes est compétent.",
+      "source": {
+        "type": "livret",
+        "page": 70
+      },
+      "liste": 245
+    },
+    {
+      "id": "P5-16",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Qui a le droit de se syndiquer ?",
+      "choix": [
+        "Seulement les fonctionnaires",
+        "Seulement les Français",
+        "Tout travailleur, sans condition",
+        "Seulement les cadres"
+      ],
+      "bonne": 2,
+      "explication": "Chaque travailleur, sans condition, a le droit de rejoindre une organisation syndicale.",
+      "source": {
+        "type": "livret",
+        "page": 70
+      },
+      "liste": 246
+    },
+    {
+      "id": "P5-17",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Quelle est la première démarche pour chercher un emploi et être accompagné ?",
+      "choix": [
+        "Écrire au préfet",
+        "S'inscrire sur les listes électorales",
+        "Demander une carte Vitale",
+        "S'inscrire à France Travail"
+      ],
+      "bonne": 3,
+      "explication": "France Travail aide à trouver un emploi, propose des formations et peut verser l'allocation d'aide au retour à l'emploi (ARE).",
+      "source": {
+        "type": "livret",
+        "page": 71
+      },
+      "liste": 239
+    },
+    {
+      "id": "P5-18",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Une personne étrangère, en situation régulière, peut-elle créer son entreprise en France ?",
+      "choix": [
+        "Oui, il n'est pas nécessaire d'être français",
+        "Non, c'est réservé aux Français",
+        "Oui, après 10 ans de résidence",
+        "Oui, seulement dans l'agriculture"
+      ],
+      "bonne": 0,
+      "explication": "Chacun est libre de créer son entreprise en France ; il faut faire des démarches administratives (statuts, immatriculation…).",
+      "source": {
+        "type": "livret",
+        "page": 71
+      },
+      "liste": 242
+    },
+    {
+      "id": "P5-19",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Quel mariage est reconnu par la loi en France ?",
+      "choix": [
+        "Le mariage religieux seul",
+        "Le mariage civil célébré en mairie",
+        "Le mariage célébré en ligne",
+        "Toute union déclarée devant témoins"
+      ],
+      "bonne": 1,
+      "explication": "Seul le mariage civil, célébré par le maire ou un adjoint, est reconnu. Les mariés reçoivent un livret de famille.",
+      "source": {
+        "type": "livret",
+        "page": 73
+      },
+      "liste": 218
+    },
+    {
+      "id": "P5-20",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Est-il légal d'être marié à plusieurs personnes en même temps ?",
+      "choix": [
+        "Oui, avec l'accord de tous",
+        "Oui, si les mariages ont eu lieu à l'étranger",
+        "Non, la polygamie est interdite et constitue une infraction pénale",
+        "Oui, pour les hommes seulement"
+      ],
+      "bonne": 2,
+      "explication": "La polygamie (être marié à plusieurs personnes à la fois) est interdite par la loi.",
+      "source": {
+        "type": "livret",
+        "page": 73
+      },
+      "liste": 116
+    },
+    {
+      "id": "P5-21",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Dans quel délai faut-il déclarer la naissance d'un enfant à l'état civil ?",
+      "choix": [
+        "Dans le mois",
+        "Dans l'année",
+        "Avant ses 3 ans",
+        "Dans les 5 jours qui suivent la naissance"
+      ],
+      "bonne": 3,
+      "explication": "La déclaration de naissance (dans les 5 jours), de mariage et de décès est obligatoire auprès du service d'état civil.",
+      "source": {
+        "type": "livret",
+        "page": 73
+      },
+      "liste": 222
+    },
+    {
+      "id": "P5-22",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Peut-on licencier une femme parce qu'elle est enceinte ou en congé maternité ?",
+      "choix": [
+        "Non, la loi la protège",
+        "Oui, si l'entreprise est petite",
+        "Oui, si le contrat le prévoit",
+        "Oui, après trois mois de grossesse"
+      ],
+      "bonne": 0,
+      "explication": "Pendant la grossesse et le congé maternité, la loi garantit à la femme de conserver son emploi.",
+      "source": {
+        "type": "livret",
+        "page": 73
+      },
+      "liste": 247
+    },
+    {
+      "id": "P5-23",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Depuis le 1er juillet 2021, quelle est la durée du congé paternité ?",
+      "choix": [
+        "3 jours",
+        "28 jours",
+        "11 jours",
+        "6 mois"
+      ],
+      "bonne": 1,
+      "explication": "Depuis le 1er juillet 2021, le congé paternité dure 28 jours.",
+      "source": {
+        "type": "livret",
+        "page": 73
+      },
+      "liste": 258
+    },
+    {
+      "id": "P5-24",
+      "partie": 5,
+      "type": "qcm",
+      "question": "Est-il possible de punir physiquement ses enfants ?",
+      "choix": [
+        "Oui, si c'est léger",
+        "Oui, à la maison",
+        "Non, les châtiments corporels sont interdits",
+        "Oui, avant 6 ans"
+      ],
+      "bonne": 2,
+      "explication": "L'autorité parentale s'exerce sans violences physiques ou psychologiques ; les châtiments corporels sont interdits par la loi.",
+      "source": {
+        "type": "livret",
+        "page": 74
+      },
+      "liste": 259
+    },
+    {
+      "id": "P5-25",
+      "partie": 5,
+      "type": "qcm",
+      "question": "L'instruction des enfants est obligatoire :",
+      "choix": [
+        "de 6 à 14 ans",
+        "de 5 à 18 ans",
+        "de 3 à 12 ans",
+        "de 3 à 16 ans"
+      ],
+      "bonne": 3,
+      "explication": "L'école est obligatoire de 3 à 16 ans. Les parents qui ne respectent pas cette obligation peuvent être punis d'une amende et d'une peine de prison.",
+      "source": {
+        "type": "livret",
+        "page": 75
+      },
+      "liste": 248
+    },
+    {
+      "id": "E-01",
+      "partie": 1,
+      "type": "entretien",
+      "question": "Pourquoi souhaitez-vous devenir française ?",
+      "conseil": "Réponds avec tes propres mots et sincèrement : ton attachement à la France, ta vie ici, ta famille, ton travail. L'agent veut sentir ton adhésion aux valeurs de la République.",
+      "source": {
+        "type": "livret",
+        "page": 3
+      }
+    },
+    {
+      "id": "E-02",
+      "partie": 1,
+      "type": "entretien",
+      "question": "Pouvez-vous me citer la devise de la République et me dire ce qu'elle signifie pour vous ?",
+      "conseil": "« Liberté, égalité, fraternité ». Donne un exemple concret pour chaque mot : choisir sa vie, mêmes droits pour tous, solidarité entre les gens.",
+      "source": {
+        "type": "livret",
+        "page": 6
+      }
+    },
+    {
+      "id": "E-03",
+      "partie": 1,
+      "type": "entretien",
+      "question": "Qu'est-ce que la laïcité, selon vous ?",
+      "conseil": "L'État est neutre et ne soutient aucune religion ; chacun est libre de croire, de ne pas croire ou de changer de religion. Cite la loi de 1905.",
+      "source": {
+        "type": "livret",
+        "page": 10
+      }
+    },
+    {
+      "id": "E-04",
+      "partie": 1,
+      "type": "entretien",
+      "question": "Comment l'égalité entre les femmes et les hommes se vit-elle dans votre quotidien ?",
+      "conseil": "Montre que tu la vis : mêmes droits au travail, à la maison, pour l'éducation des enfants. Elle est inscrite dans le préambule de la Constitution depuis 1946.",
+      "source": {
+        "type": "livret",
+        "page": 6
+      }
+    },
+    {
+      "id": "E-05",
+      "partie": 1,
+      "type": "entretien",
+      "question": "Quels symboles de la République connaissez-vous ?",
+      "conseil": "Cite-en plusieurs : le drapeau bleu, blanc, rouge, La Marseillaise, Marianne, la devise, le 14 juillet, la langue française, le coq.",
+      "source": {
+        "type": "livret",
+        "page": 8
+      }
+    },
+    {
+      "id": "E-06",
+      "partie": 2,
+      "type": "entretien",
+      "question": "Qui est le Président de la République, et comment est-il élu ?",
+      "conseil": "Il est élu au suffrage universel direct pour 5 ans. Le livret (mai 2026) indique Emmanuel Macron, réélu en 2022 : vérifie l'actualité avant ton entretien.",
+      "source": {
+        "type": "livret",
+        "page": 47
+      }
+    },
+    {
+      "id": "E-07",
+      "partie": 2,
+      "type": "entretien",
+      "question": "Que signifie pour vous le droit de vote ? Irez-vous voter ?",
+      "conseil": "Le vote n'est pas obligatoire, mais c'est un devoir civique important. Dis que tu t'inscriras sur les listes électorales, en ligne ou à la mairie.",
+      "source": {
+        "type": "livret",
+        "page": 34
+      }
+    },
+    {
+      "id": "E-08",
+      "partie": 2,
+      "type": "entretien",
+      "question": "Que savez-vous de l'Union européenne ?",
+      "conseil": "27 États membres, la France est un pays fondateur. Cite le drapeau aux 12 étoiles, l'euro, le Parlement européen à Strasbourg, la journée de l'Europe le 9 mai.",
+      "source": {
+        "type": "livret",
+        "page": 22
+      }
+    },
+    {
+      "id": "E-09",
+      "partie": 3,
+      "type": "entretien",
+      "question": "Selon vous, quels sont les droits et les devoirs d'un citoyen français ?",
+      "conseil": "Droits : voter, s'exprimer, circuler, être protégé par la justice. Devoirs : respecter les lois, payer ses impôts, participer à la défense, aider une personne en danger.",
+      "source": {
+        "type": "livret",
+        "page": 32
+      }
+    },
+    {
+      "id": "E-10",
+      "partie": 3,
+      "type": "entretien",
+      "question": "Que feriez-vous si vous étiez témoin d'une discrimination ?",
+      "conseil": "Les discriminations sont punies par la loi. Tu peux aider la victime, porter plainte, ou saisir le Défenseur des droits.",
+      "source": {
+        "type": "livret",
+        "page": 30
+      }
+    },
+    {
+      "id": "E-11",
+      "partie": 3,
+      "type": "entretien",
+      "question": "Faites-vous partie d'une association, ou aidez-vous les autres dans votre quartier ?",
+      "conseil": "Parle de ton engagement, même modeste : association, école des enfants, aide à un voisin. La solidarité est une forme de fraternité.",
+      "source": {
+        "type": "livret",
+        "page": 7
+      }
+    },
+    {
+      "id": "E-12",
+      "partie": 4,
+      "type": "entretien",
+      "question": "Pouvez-vous me parler d'un moment de l'histoire de France qui vous a marquée ?",
+      "conseil": "Choisis un moment que tu connais bien : la Révolution de 1789, l'abolition de l'esclavage en 1848, la Libération en 1944, le droit de vote des femmes. Explique pourquoi.",
+      "source": {
+        "type": "livret",
+        "page": 38
+      }
+    },
+    {
+      "id": "E-13",
+      "partie": 4,
+      "type": "entretien",
+      "question": "Parlez-moi d'un lieu, d'un artiste ou d'une tradition française que vous aimez.",
+      "conseil": "Sois personnelle : un monument visité, un musée, un plat, une fête comme le 14 juillet ou la fête de la musique. Montre ton lien avec la culture française.",
+      "source": {
+        "type": "livret",
+        "page": 53
+      }
+    },
+    {
+      "id": "E-14",
+      "partie": 5,
+      "type": "entretien",
+      "question": "Comment se passe votre vie dans votre commune ?",
+      "conseil": "Parle de ton quartier, de tes voisins, de la mairie (état civil, inscriptions à l'école), de ce que tu fais au quotidien. Montre que tu es bien installée.",
+      "source": {
+        "type": "livret",
+        "page": 19
+      }
+    },
+    {
+      "id": "E-15",
+      "partie": 5,
+      "type": "entretien",
+      "question": "Comment transmettez-vous les valeurs de la République à vos enfants ?",
+      "conseil": "Si tu as des enfants : les parents sont les premiers éducateurs. Parle du respect, de l'égalité filles-garçons, de l'école. Sinon, dis comment tu le ferais.",
+      "source": {
+        "type": "livret",
+        "page": 36
+      }
+    }
+  ]
 }
