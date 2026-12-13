@@ -1,0 +1,6 @@
+{
+  "_info": "Vraies questions. Rédacteur unique : conversation Contenus. Chaque question cite sa source (page du livret ou numéro de la liste officielle). Tant que la liste est vide, l'appli utilise les questions TEST de donnees/questions-test.json.",
+  "livret": "mai 2026",
+  "liste": "[date de la liste officielle]",
+  "questions": []
+}

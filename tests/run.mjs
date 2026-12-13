@@ -1,0 +1,239 @@
+// Tests automatiques : données, textes, parcours complet, mesures d'affichage, hors ligne.
+// Lancer : npm test   (Chrome : variable CHROME, sinon /usr/bin/google-chrome)
+import { chromium } from 'playwright';
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { join, extname, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const RACINE = fileURLToPath(new URL('..', import.meta.url));
+const CAPTURES = join(RACINE, 'tests', 'captures');
+mkdirSync(CAPTURES, { recursive: true });
+let echecs = 0, reussis = 0;
+function verifier(cond, message) {
+  if (cond) { reussis++; } else { echecs++; console.log('ÉCHEC  ' + message); }
+}
+const json = p => JSON.parse(readFileSync(join(RACINE, p), 'utf8'));
+
+/* ---------- 1. Données et textes ---------- */
+const textes = json('contenus/fr.json');
+const vraies = json('contenus/questions.json');
+const test = json('donnees/questions-test.json');
+const code = readFileSync(join(RACINE, 'app.js'), 'utf8');
+const clesUtilisees = new Set([...code.matchAll(/\bt\('([^']+)'\s*[,)]/g)].map(m => m[1]));
+for (const n of [1, 2, 3, 4, 5]) clesUtilisees.add('partie.' + n);
+for (const cle of clesUtilisees) verifier(cle in textes, `clé de texte absente de contenus/fr.json : ${cle}`);
+for (const cle of Object.keys(textes)) if (!cle.startsWith('_')) verifier(clesUtilisees.has(cle), `clé inutilisée dans contenus/fr.json : ${cle}`);
+// Aucun texte français en dur dans le code affiché (hors message d'erreur de secours, faute de textes)
+const enDur = [...code.matchAll(/el\([^)]*?,\s*'[A-Za-zÀ-ÿ]{3,}[^']*'\)/g)].map(m => m[0]);
+verifier(enDur.length === 0, `texte en dur dans app.js : ${enDur.join(' | ')}`);
+
+function verifierQuestions(liste, nom, exigeSource) {
+  const ids = new Set();
+  for (const q of liste) {
+    verifier(!ids.has(q.id), `${nom} : identifiant en double ${q.id}`); ids.add(q.id);
+    verifier([1, 2, 3, 4, 5].includes(q.partie), `${nom} ${q.id} : partie invalide`);
+    verifier(typeof q.question === 'string' && q.question.length > 5, `${nom} ${q.id} : libellé manquant`);
+    if (q.type === 'qcm') {
+      verifier(Array.isArray(q.choix) && q.choix.length === 4, `${nom} ${q.id} : il faut 4 choix`);
+      verifier(Number.isInteger(q.bonne) && q.bonne >= 0 && q.bonne < 4, `${nom} ${q.id} : bonne réponse invalide`);
+      verifier(new Set(q.choix).size === q.choix.length, `${nom} ${q.id} : choix en double`);
+      verifier(typeof q.explication === 'string' && q.explication.length > 0, `${nom} ${q.id} : explication manquante`);
+    } else verifier(q.type === 'entretien', `${nom} ${q.id} : type inconnu`);
+    verifier(q.source && ['livret', 'liste', 'test'].includes(q.source.type), `${nom} ${q.id} : source manquante`);
+    if (exigeSource) {
+      verifier(q.source && q.source.type !== 'test', `${nom} ${q.id} : une vraie question doit citer le livret ou la liste`);
+      if (q.source && q.source.type === 'livret') verifier(Number.isInteger(q.source.page), `${nom} ${q.id} : page du livret manquante`);
+      if (q.source && q.source.type === 'liste') verifier(Number.isInteger(q.source.numero), `${nom} ${q.id} : numéro de la liste manquant`);
+      verifier(!q.test, `${nom} ${q.id} : question marquée TEST parmi les vraies`);
+    } else verifier(q.test === true && q.question.startsWith('TEST'), `${nom} ${q.id} : question de test non marquée TEST`);
+  }
+}
+verifierQuestions(test.questions, 'questions-test', false);
+verifierQuestions(vraies.questions, 'questions', true);
+verifier(test.questions.length === 12, 'il faut 12 questions TEST (bible)');
+verifier(new Set(test.questions.map(q => q.partie)).size === 5, 'les questions TEST couvrent les 5 parties');
+verifier(test.questions.some(q => q.type === 'entretien'), 'une question TEST d\'entretien');
+verifier(test.questions.some(q => q.question.length > 200), 'une question TEST au libellé très long');
+const sw = readFileSync(join(RACINE, 'sw.js'), 'utf8');
+for (const f of [...sw.matchAll(/'([^']+\.(?:html|css|js|json|svg|png|webmanifest))'/g)].map(m => m[1]))
+  verifier(existsSync(join(RACINE, f)), `fichier mis en cache absent : ${f}`);
+verifier(sw.includes(`natq-${code.match(/VERSION = '([^']+)'/)[1]}`), 'le nom du cache suit le numéro de version');
+
+/* ---------- 2. Serveur local ---------- */
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const serveur = createServer((req, res) => {
+  let chemin = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[\/\\])+/, '');
+  if (chemin.endsWith('/')) chemin += 'index.html';
+  const fichier = join(RACINE, chemin);
+  if (!fichier.startsWith(RACINE) || !existsSync(fichier) || statSync(fichier).isDirectory()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'Content-Type': TYPES[extname(fichier)] || 'application/octet-stream' });
+  res.end(readFileSync(fichier));
+});
+await new Promise(r => serveur.listen(0, '127.0.0.1', r));
+const ADRESSE = `http://localhost:${serveur.address().port}/`;
+const navigateur = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome' });
+
+/* ---------- 3. Mesures d'affichage ---------- */
+async function audit(page, nom, { defilementPermis = false } = {}) {
+  const m = await page.evaluate(() => {
+    const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const fond = e => { while (e) { const c = getComputedStyle(e).backgroundColor; const a = c.match(/[\d.]+/g); if (a && (a.length < 4 || +a[3] > 0.5)) return c; e = e.parentElement; } return 'rgb(255,255,255)'; };
+    const contrastes = [], cibles = [], tailles = new Set(), debordements = [];
+    for (const e of document.querySelectorAll('#app *')) {
+      const r = e.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      const aTexte = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+      if (aTexte) {
+        const cs = getComputedStyle(e);
+        const a = lum(cs.color), b = lum(fond(e));
+        const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        if (ratio < 4.5) contrastes.push(`${e.textContent.trim().slice(0, 30)} (${ratio.toFixed(2)})`);
+        tailles.add(cs.fontSize);
+        if (e.scrollWidth > e.clientWidth + 1 && cs.overflowX !== 'auto') debordements.push(e.textContent.trim().slice(0, 30));
+      }
+      if (e.matches('button, a') && (r.height < 44 || r.width < 44)) cibles.push(`${e.textContent.trim().slice(0, 20)} ${Math.round(r.width)}×${Math.round(r.height)}`);
+    }
+    const contenu = document.querySelector('.contenu'), barre = document.querySelector('.barre');
+    const chevauchements = [];
+    if (contenu) {
+      const enfants = [...contenu.children].map(e => [e, e.getBoundingClientRect()]);
+      for (let i = 1; i < enfants.length; i++) if (enfants[i][1].top < enfants[i - 1][1].bottom - 1) chevauchements.push(enfants[i][0].textContent.trim().slice(0, 30));
+      for (const e of contenu.querySelectorAll('*')) if (e.scrollHeight > e.clientHeight + 1 && getComputedStyle(e).overflowY === 'visible' && e.children.length) chevauchements.push('déborde : ' + e.textContent.trim().slice(0, 30));
+    }
+    return { chevauchements,
+      contrastes, cibles, tailles: [...tailles], debordements,
+      defile: contenu ? contenu.scrollHeight > contenu.clientHeight + 1 : false,
+      largeur: document.documentElement.scrollWidth > window.innerWidth,
+      pageDefile: document.documentElement.scrollHeight > window.innerHeight + 1,
+      barreVisible: barre ? barre.getBoundingClientRect().bottom <= window.innerHeight + 1 && barre.getBoundingClientRect().top >= contenu.getBoundingClientRect().bottom - 1 : true
+    };
+  });
+  verifier(m.contrastes.length === 0, `${nom} : contraste < 4,5 : ${m.contrastes.join(', ')}`);
+  verifier(m.cibles.length === 0, `${nom} : zone tactile < 44 px : ${m.cibles.join(', ')}`);
+  verifier(m.tailles.every(t => ['14px', '16px', '18px', '24px'].includes(t)), `${nom} : taille de texte hors gamme : ${m.tailles.join(', ')}`);
+  verifier(m.debordements.length === 0, `${nom} : texte coupé : ${m.debordements.join(', ')}`);
+  verifier(m.chevauchements.length === 0, `${nom} : éléments qui se chevauchent : ${m.chevauchements.join(', ')}`);
+  verifier(!m.largeur, `${nom} : défilement horizontal`);
+  verifier(!m.pageDefile, `${nom} : la page entière défile`);
+  verifier(m.barreVisible, `${nom} : boutons du bas recouverts ou hors écran`);
+  if (!defilementPermis) verifier(!m.defile, `${nom} : l'écran défile`);
+}
+
+async function ouvrir(contexte, graine = 42) {
+  const page = await contexte.newPage();
+  const erreurs = [];
+  page.on('pageerror', e => erreurs.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') erreurs.push(m.text()); });
+  await page.goto(ADRESSE + '?graine=' + graine);
+  await page.waitForSelector('#ecran-accueil');
+  return { page, erreurs };
+}
+const parId = Object.fromEntries(test.questions.map(q => [q.id, q]));
+
+/* ---------- 4. Parcours complet (390 × 664) ---------- */
+const contexte = await chromium.launch && await navigateur.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+const { page, erreurs } = await ouvrir(contexte);
+verifier(await page.isVisible('#bandeau-test'), 'bandeau « questions de test » affiché');
+verifier(await page.isDisabled('#carte-revoir'), 'À revoir désactivé sans question ratée');
+await audit(page, 'accueil');
+await page.screenshot({ path: join(CAPTURES, '1-accueil.png') });
+
+await page.tap('#carte-entrainement');
+let attenduBonnes = 0, attenduRatees = [], ordre = [];
+for (let i = 0; i < 10; i++) {
+  await page.waitForSelector('#question');
+  const id = await page.getAttribute('#question', 'data-id'); ordre.push(id);
+  const q = parId[id];
+  verifier(q && q.type === 'qcm', `question ${i + 1} : QCM attendu (${id})`);
+  verifier((await page.textContent('#compteur')).trim() === `${i + 1} / 10`, `compteur à la question ${i + 1}`);
+  verifier(await page.isDisabled('#bouton-valider'), 'Valider désactivé tant que rien n\'est choisi');
+  const long = q.question.length > 200;
+  await audit(page, `question ${id}`, { defilementPermis: long });
+  if (i === 0) await page.screenshot({ path: join(CAPTURES, '2-question.png') });
+  // Réponse juste aux questions paires, fausse aux impaires
+  const textesChoix = await page.$$eval('.choix > span:first-child', l => l.map(e => e.textContent));
+  const posJuste = textesChoix.indexOf(q.choix[q.bonne]);
+  const pos = i % 2 === 0 ? posJuste : (posJuste + 1) % 4;
+  await page.tap(`.choix[data-pos="${pos}"]`);
+  await page.tap('#bouton-valider');
+  await page.waitForSelector('#explication');
+  if (i % 2 === 0) attenduBonnes++; else attenduRatees.push(id);
+  verifier(await page.isVisible('.choix.juste .marque.juste'), `question ${id} : bonne réponse marquée (icône + mot)`);
+  verifier((await page.$$('.choix.faux')).length === (i % 2 === 0 ? 0 : 1), `question ${id} : mauvais choix marqué seulement s'il est faux`);
+  await audit(page, `correction ${id}`, { defilementPermis: true });
+  if (i === 1) await page.screenshot({ path: join(CAPTURES, '3-correction.png') });
+  if (long) await page.screenshot({ path: join(CAPTURES, '3b-libelle-long.png') });
+  await page.tap('#bouton-suivante');
+}
+await page.waitForSelector('#ecran-fin');
+verifier((await page.textContent('#score')).trim() === `${attenduBonnes} / 10`, `score de fin = ${attenduBonnes} / 10`);
+await audit(page, 'fin de série');
+await page.screenshot({ path: join(CAPTURES, '4-fin.png') });
+const prog = await page.evaluate(() => JSON.parse(localStorage.getItem('natq.progression')));
+verifier(prog.ratees.length === attenduRatees.length && attenduRatees.every(id => prog.ratees.includes(id)), 'questions ratées gardées');
+verifier(prog.series.length === 1 && prog.series[0].bonnes === attenduBonnes, 'série enregistrée');
+const totalParties = Object.values(prog.parties).reduce((s, p) => s + p.total, 0);
+verifier(totalParties === 10, 'progression par partie = 10 réponses');
+verifier(!JSON.stringify(prog).match(/nom|naissance|dossier|mail/i), 'aucune donnée personnelle dans la progression');
+
+// Rechargement : la progression reste
+await page.reload(); await page.waitForSelector('#ecran-accueil');
+verifier((await page.textContent('#carte-revoir .pastille')).trim() === String(attenduRatees.length), 'À revoir affiche le nombre de ratées après rechargement');
+
+// À revoir : tout juste → la liste se vide
+await page.tap('#carte-revoir');
+for (let i = 0; i < attenduRatees.length; i++) {
+  await page.waitForSelector('#question');
+  const q = parId[await page.getAttribute('#question', 'data-id')];
+  verifier(attenduRatees.includes(q.id), `À revoir ne propose que des ratées (${q.id})`);
+  const textesChoix = await page.$$eval('.choix > span:first-child', l => l.map(e => e.textContent));
+  await page.tap(`.choix[data-pos="${textesChoix.indexOf(q.choix[q.bonne])}"]`);
+  await page.tap('#bouton-valider'); await page.tap('#bouton-suivante');
+}
+await page.waitForSelector('#ecran-fin');
+verifier(await page.isDisabled('#bouton-recommencer'), 'Recommencer désactivé quand il ne reste rien à revoir');
+await page.tap('#bouton-accueil');
+verifier(await page.isDisabled('#carte-revoir'), 'À revoir vide après avoir tout corrigé (état « Rien à revoir »)');
+verifier(erreurs.length === 0, `erreurs dans la console : ${erreurs.join(' | ')}`);
+
+// Même graine → même tirage (reproductible)
+const { page: page2 } = await ouvrir(contexte);
+await page2.tap('#carte-entrainement');
+const ordre2 = [];
+for (let i = 0; i < 10; i++) {
+  await page2.waitForSelector('#question'); ordre2.push(await page2.getAttribute('#question', 'data-id'));
+  await page2.tap('.choix[data-pos="0"]'); await page2.tap('#bouton-valider'); await page2.tap('#bouton-suivante');
+}
+verifier(ordre.join() === ordre2.join(), 'même graine, même ordre de questions');
+await page2.close();
+
+/* ---------- 5. Hors ligne ---------- */
+await page.evaluate(() => navigator.serviceWorker.ready);
+await page.reload(); await page.waitForSelector('#ecran-accueil');
+await contexte.setOffline(true);
+await page.reload();
+verifier(await page.waitForSelector('#ecran-accueil', { timeout: 5000 }).then(() => true, () => false), 'l\'appli s\'ouvre sans réseau');
+await page.tap('#carte-entrainement');
+verifier(await page.isVisible('#question'), 'entraînement possible sans réseau');
+await contexte.setOffline(false);
+await contexte.close();
+
+/* ---------- 6. Autres tailles d'écran ---------- */
+for (const [l, h] of [[360, 640], [411, 731], [390, 500]]) {
+  const ctx = await navigateur.newContext({ viewport: { width: l, height: h }, hasTouch: true, isMobile: true });
+  const { page: p } = await ouvrir(ctx, 7);
+  const court = h < 600;
+  await audit(p, `accueil ${l}×${h}`, { defilementPermis: court });
+  await p.tap('#carte-entrainement');
+  await p.waitForSelector('#question');
+  await p.tap('.choix[data-pos="0"]'); await p.tap('#bouton-valider');
+  await audit(p, `correction ${l}×${h}`, { defilementPermis: true });
+  if (court) await p.screenshot({ path: join(CAPTURES, `5-ecran-court-${l}x${h}.png`) });
+  await ctx.close();
+}
+
+await navigateur.close();
+serveur.close();
+console.log(`\n${reussis} vérifications réussies, ${echecs} échec(s).`);
+process.exit(echecs ? 1 : 0);

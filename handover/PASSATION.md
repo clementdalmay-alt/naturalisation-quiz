@@ -3,7 +3,10 @@
 Mis à jour : 2026-12-13
 
 ## État
-- Dépôt créé, vide hormis les fichiers d'organisation. Aucun code, aucun artifact, aucune version publiée.
+- Lot 1 fait sur la branche `lot-1` (v0.1), tests au vert (`npm test`, 512 vérifications). Pas encore fusionné dans `main` : publication de la v1 après le lot 2 et le « Vas-y ».
+- Structure : `index.html`, `styles.css`, `app.js` (aucun texte en dur), `sw.js` (cache, nom = natq-VERSION), `manifest.webmanifest`, `icones/`, `contenus/` (Contenus), `donnees/questions-test.json`, `tests/run.mjs`.
+- Progression : `localStorage` clé `natq.progression` (v:1, ratees, series, parties). `?graine=N` fixe les tirages.
+- Écart connu : message de secours « Erreur de chargement. / Pas de réseau. » en dur dans app.js (affiché seulement quand les textes ne se chargent pas).
 
 ## Décisions de Clément (13 déc. 2026)
 - Première version construite sur les 12 questions TEST fictives de la bible ; les vraies questions viennent de Contenus (`contenus-v1`).
@@ -17,9 +20,9 @@ Mis à jour : 2026-12-13
 4. Entretien (vouvoiement), Sauvegarder / Restaurer, codes de test.
 
 ## Prochain travail
-- Planche publiée : https://claude.ai/artifact/DwSgKGmyHnbLiVznb2LUkU ; attendre commentaires ou « Vas-y lot 1 ».
-- Clément : passer le dépôt en public et activer Pages (main, racine) ; le Chantier ne peut pas changer ces réglages.
-- Puis « Vas-y » pour le lot 1.
+- Planche : https://claude.ai/artifact/DwSgKGmyHnbLiVznb2LUkU.
+- Lot 2 (entraînement par partie) après « Vas-y ».
+- Dépôt public et Pages activés par Clément le 13 déc. (le proxy de la session bloque github.io : tester en local).
 
 ## Commit publié
 - aucun
