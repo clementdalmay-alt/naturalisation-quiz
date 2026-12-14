@@ -60,6 +60,20 @@ function verifierQuestions(liste, nom, exigeSource) {
 verifierQuestions(test.questions, 'questions-test', false);
 verifierQuestions(vraies.questions, 'questions', true);
 verifier(test.questions.length === 12, 'il faut 12 questions TEST (bible)');
+if (vraies.questions.length) {
+  const qcmVraies = vraies.questions.filter(q => q.type === 'qcm');
+  for (const n of [1, 2, 3, 4, 5]) verifier(qcmVraies.some(q => q.partie === n), `vraies questions : partie ${n} non vide`);
+  verifier(qcmVraies.filter(q => q.situation).length >= 12, 'au moins 12 mises en situation pour l\'examen');
+  verifier(qcmVraies.filter(q => !q.situation).length >= 28, 'au moins 28 questions de connaissance pour l\'examen');
+  for (const q of vraies.questions) {
+    if ('situation' in q) verifier(typeof q.situation === 'boolean', `questions ${q.id} : « situation » doit valoir true ou false`);
+    if ('liste' in q) verifier(Number.isInteger(q.liste) && q.liste >= 1, `questions ${q.id} : rang « liste » invalide`);
+    if (q.type === 'entretien') verifier(typeof q.conseil === 'string' && q.conseil.length > 0, `questions ${q.id} : conseil manquant`);
+    verifier(q.source && q.source.type === 'livret' && q.source.page >= 1 && q.source.page <= 83, `questions ${q.id} : page du livret hors des 83 pages`);
+  }
+  verifier(typeof vraies.liste === 'string' && !vraies.liste.includes('['), 'date de la liste officielle renseignée');
+}
+verifier(Object.keys(provisoires).filter(k => !k.startsWith('_')).every(k => !(k in textesContenus)), 'provisoire.json ne garde aucune clé déjà dans fr.json');
 verifier(new Set(test.questions.map(q => q.partie)).size === 5, 'les questions TEST couvrent les 5 parties');
 verifier(test.questions.some(q => q.type === 'entretien'), 'une question TEST d\'entretien');
 verifier(test.questions.some(q => q.question.length > 200), 'une question TEST au libellé très long');
@@ -129,6 +143,17 @@ async function audit(page, nom, { defilementPermis = false } = {}) {
   if (!defilementPermis) verifier(!m.defile, `${nom} : l'écran défile`);
 }
 
+// Mode TEST : l'appli reçoit une liste de vraies questions vide, donc utilise les 12 questions TEST de la bible.
+async function contexteTest(options) {
+  const ctx = await navigateur.newContext(options);
+  await ctx.route('**/contenus/questions.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ...vraies, questions: [] }) }));
+  return ctx;
+}
+async function contexteQuestions(options, questions) {
+  const ctx = await navigateur.newContext(options);
+  await ctx.route('**/contenus/questions.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ...vraies, questions }) }));
+  return ctx;
+}
 async function ouvrir(contexte, graine = 42) {
   const page = await contexte.newPage();
   const erreurs = [];
@@ -141,7 +166,7 @@ async function ouvrir(contexte, graine = 42) {
 const parId = Object.fromEntries(test.questions.map(q => [q.id, q]));
 
 /* ---------- 4. Parcours complet (390 × 664) ---------- */
-const contexte = await chromium.launch && await navigateur.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+const contexte = await contexteTest({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
 const { page, erreurs } = await ouvrir(contexte);
 verifier(await page.isVisible('#bandeau-test'), 'bandeau « questions de test » affiché');
 verifier(await page.isDisabled('#carte-revoir'), 'À revoir désactivé sans question ratée');
@@ -165,7 +190,7 @@ for (let i = 0; i < 10; i++) {
   await audit(page, `question ${id}`, { defilementPermis: long });
   if (i === 0) await page.screenshot({ path: join(CAPTURES, '2-question.png') });
   // Réponse juste aux questions paires, fausse aux impaires
-  const textesChoix = await page.$$eval('.choix > span:first-child', l => l.map(e => e.textContent));
+  const textesChoix = await page.$$eval('.choix > span:first-child', l => l.map(e => e.textContent.replace(/\u2011/g, '-')));
   const posJuste = textesChoix.indexOf(q.choix[q.bonne]);
   const pos = i % 2 === 0 ? posJuste : (posJuste + 1) % 4;
   await page.tap(`.choix[data-pos="${pos}"]`);
@@ -200,7 +225,7 @@ for (let i = 0; i < attenduRatees.length; i++) {
   await page.waitForSelector('#question');
   const q = parId[await page.getAttribute('#question', 'data-id')];
   verifier(attenduRatees.includes(q.id), `À revoir ne propose que des ratées (${q.id})`);
-  const textesChoix = await page.$$eval('.choix > span:first-child', l => l.map(e => e.textContent));
+  const textesChoix = await page.$$eval('.choix > span:first-child', l => l.map(e => e.textContent.replace(/\u2011/g, '-')));
   await page.tap(`.choix[data-pos="${textesChoix.indexOf(q.choix[q.bonne])}"]`);
   await page.tap('#bouton-valider'); await page.tap('#bouton-suivante');
 }
@@ -217,7 +242,7 @@ for (let i = 0; i < partie2.length; i++) {
   await page.waitForSelector('#question');
   const q = parId[await page.getAttribute('#question', 'data-id')];
   verifier(q.partie === 2, `série de la partie 2 : question ${q.id} de la partie 2`);
-  const textesChoix = await page.$$eval('.choix > span:first-child', l => l.map(e => e.textContent));
+  const textesChoix = await page.$$eval('.choix > span:first-child', l => l.map(e => e.textContent.replace(/\u2011/g, '-')));
   await page.tap(`.choix[data-pos="${(textesChoix.indexOf(q.choix[q.bonne]) + 1) % 4}"]`);
   await page.tap('#bouton-valider'); await page.tap('#bouton-suivante');
 }
@@ -254,7 +279,7 @@ await contexte.close();
 
 /* ---------- 5b. Examen blanc ---------- */
 {
-  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  const ctx = await contexteTest({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
   await ctx.clock.install({ time: new Date('2026-12-13T10:00:00') });
   const { page: p, erreurs: errs } = await ouvrir(ctx, 11);
   // Calculs du seuil et des durées
@@ -276,7 +301,7 @@ await contexte.close();
       const q = parId[await p.getAttribute('#question', 'data-id')];
       vues.push(q.id);
       if (i === 0) { await audit(p, "question d'examen"); await p.screenshot({ path: join(CAPTURES, '6-examen.png') }); }
-      const textesChoix = await p.$$eval('.choix > span:first-child', l => l.map(e => e.textContent));
+      const textesChoix = await p.$$eval('.choix > span:first-child', l => l.map(e => e.textContent.replace(/\u2011/g, '-')));
       const posJuste = textesChoix.indexOf(q.choix[q.bonne]);
       const juste = justes < nbJustes;
       await p.tap(`.choix[data-pos="${juste ? posJuste : (posJuste + 1) % 4}"]`);
@@ -334,7 +359,7 @@ await contexte.close();
 
 /* ---------- 5c. Entretien, sauvegarde, restauration, vérification ---------- */
 {
-  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, acceptDownloads: true });
+  const ctx = await contexteTest({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, acceptDownloads: true });
   const { page: p, erreurs: errs } = await ouvrir(ctx, 4);
   // Entretien
   verifier(!(await p.isDisabled('#carte-entretien')), "Questions d'entretien actives");
@@ -419,7 +444,7 @@ await contexte.close();
 }
 {
   // Rappel au-delà de 30 jours
-  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 664 } });
+  const ctx = await contexteTest({ viewport: { width: 390, height: 664 } });
   await ctx.clock.install({ time: new Date('2026-12-13T10:00:00') });
   const { page: p } = await ouvrir(ctx, 4);
   await p.evaluate(() => {
@@ -432,6 +457,68 @@ await contexte.close();
   await p.reload(); await p.waitForSelector('#ecran-accueil');
   verifier(await p.isVisible('#alerte-sauvegarde'), 'rappel à 31 jours');
   await ctx.close();
+}
+
+/* ---------- 5d. Vraies questions ---------- */
+if (vraies.questions.length) {
+  const qcmVraies = vraies.questions.filter(q => q.type === 'qcm');
+  const ctx = await navigateur.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  const { page: p, erreurs: errs } = await ouvrir(ctx, 8);
+  verifier(!(await p.isVisible('#bandeau-test')), 'vraies questions : pas de bandeau TEST');
+  verifier((await p.textContent('#carte-examen .detail')).trim() === textes['accueil.examen.detail'], 'vraies questions : examen de 40 questions annoncé');
+  verifier((await p.textContent('.pied')).includes(vraies.liste), 'date de la liste officielle affichée');
+  await audit(p, 'accueil, vraies questions');
+  await p.screenshot({ path: join(CAPTURES, '11-accueil-vraies.png') });
+  // Examen tiré comme le vrai : 40 questions, 12 mises en situation, sans doublon (plusieurs graines)
+  for (const graine of [1, 2, 3, 4, 5]) {
+    await p.goto(ADRESSE + '?graine=' + graine); await p.waitForSelector('#ecran-accueil');
+    await p.tap('#carte-examen'); await p.waitForSelector('#ecran-examen');
+    const tirage = await p.evaluate(() => etat.examen.items.map(it => ({ id: it.q.id, situation: !!it.q.situation })));
+    verifier(tirage.length === 40, `graine ${graine} : examen de 40 questions`);
+    verifier(tirage.filter(x => x.situation).length === 12, `graine ${graine} : 12 mises en situation`);
+    verifier(new Set(tirage.map(x => x.id)).size === 40, `graine ${graine} : aucune question en double`);
+    if (graine === 1) { verifier((await p.textContent('#compteur')).trim() === textes['examen.entete'].replace('{n}', 1).replace('{total}', 40), 'compteur « 1 / 40 »'); await audit(p, 'examen, vraies questions', { defilementPermis: false }); }
+    await p.tap('#bouton-quitter'); await p.tap('#bouton-confirmer-quitter');
+  }
+  verifier(await p.evaluate(() => seuil(tailleExamen())) === 32, 'vraies questions : seuil de 32 sur 40');
+  // Entraînement par partie
+  await p.tap('#carte-entrainement');
+  for (const n of [1, 2, 3, 4, 5]) verifier(!(await p.isDisabled('#partie-' + n)), `partie ${n} disponible`);
+  await p.tap('#partie-3');
+  const vues = [];
+  for (let i = 0; i < 10; i++) {
+    await p.waitForSelector('#question');
+    vues.push(await p.getAttribute('#question', 'data-id'));
+    await p.tap('.choix[data-pos="0"]'); await p.tap('#bouton-valider');
+    if (i === 0) { await audit(p, 'correction, vraie question', { defilementPermis: true }); verifier((await p.textContent('#explication')).includes('Livret du citoyen, p.'), 'source : page du livret affichée'); }
+    await p.tap('#bouton-suivante');
+  }
+  const parIdV = Object.fromEntries(vraies.questions.map(q => [q.id, q]));
+  verifier(vues.every(id => parIdV[id].partie === 3) && new Set(vues).size === 10, 'série de la partie 3 : 10 questions différentes de la partie 3');
+  await p.tap('#bouton-accueil');
+  // Entretien : 15 questions
+  await p.tap('#carte-entretien');
+  const nbEntretien = vraies.questions.filter(q => q.type === 'entretien').length;
+  verifier((await p.textContent('#compteur')).trim() === `1 / ${nbEntretien}`, `entretien : ${nbEntretien} questions`);
+  await audit(p, 'entretien, vraie question');
+  verifier(errs.length === 0, `vraies questions : erreurs ${errs.join(' | ')}`);
+  await ctx.close();
+  // D4 : libellés les plus longs, à 390 × 664 et à 360 × 640
+  const plusLongue = qcmVraies.reduce((a, q) => q.question.length > a.question.length ? q : a);
+  const choixLong = qcmVraies.reduce((a, q) => Math.max(...q.choix.map(c => c.length)) > Math.max(...a.choix.map(c => c.length)) ? q : a);
+  for (const [l, h] of [[390, 664], [360, 640]]) {
+    for (const q of [plusLongue, choixLong]) {
+      const c = await contexteQuestions({ viewport: { width: l, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }, [q]);
+      const { page: pl } = await ouvrir(c, 1);
+      await pl.tap('#carte-entrainement'); await pl.tap('#bouton-melanger');
+      await pl.waitForSelector('#question');
+      await audit(pl, `libellé long ${q.id} ${l}×${h}`, { defilementPermis: l < 390 });
+      if (l === 390) await pl.screenshot({ path: join(CAPTURES, `12-libelle-long-${q.id}.png`) });
+      await pl.tap('.choix[data-pos="0"]'); await pl.tap('#bouton-valider');
+      await audit(pl, `correction libellé long ${q.id} ${l}×${h}`, { defilementPermis: true });
+      await c.close();
+    }
+  }
 }
 
 /* ---------- 6. Codes de test ---------- */

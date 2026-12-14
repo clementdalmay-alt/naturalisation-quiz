@@ -1,10 +1,11 @@
 # Passation — Chantier
 
-Mis à jour : 2026-12-13
+Mis à jour : 2026-12-14
 
 ## État
-- v1.2 publiée sur `main` (GitHub Pages) le 13/12/2026 : lots 1 à 4 terminés (entraînement par partie, examen blanc, entretien, sauvegarde). Tests au vert (`npm test`, 1150 vérifications).
-- Textes : `contenus/fr.json` = Contenus (état 1.0) ; nouvelles clés du Chantier dans `contenus/provisoire.json` (fr.json l'emporte). `accueil.bientot` à retirer par Contenus.
+- v1.3 publiée sur `main` (GitHub Pages) le 14/12/2026 : contenus-v1 intégrés (175 vraies questions), demandes D1 à D4 faites. Tests au vert (`npm test`, 3465 vérifications). Sauvegarde d'avant intégration : branche `sauvegarde-v1.2`.
+- Tests : les parcours détaillés tournent en mode TEST (route Playwright qui sert une liste de vraies questions vide) ; un bloc « vraies questions » vérifie l'appli réelle.
+- Textes : `contenus/fr.json` et `contenus/questions.json` = Contenus (contenus-v1, 114 clés) ; `contenus/provisoire.json` vide (Chantier) ; `contenus/CHANGELOG.md` = Contenus.
 - Sauvegarde : fichier JSON {appli, format:1, version, date, progression} ; clés locales `natq.derniereSauvegarde`, `natq.progression.avant`.
 - Codes de test : constante CODES dans app.js ; double tap sur la version ou `?code=` ; progression de test en sessionStorage (`natq.test.progression`).
 - Structure : `index.html`, `styles.css`, `app.js` (aucun texte en dur), `sw.js` (cache, nom = natq-VERSION), `manifest.webmanifest`, `icones/`, `contenus/` (Contenus), `donnees/questions-test.json`, `tests/run.mjs`.
@@ -25,9 +26,9 @@ Mis à jour : 2026-12-13
 
 ## Prochain travail
 - Planche : https://claude.ai/artifact/DwSgKGmyHnbLiVznb2LUkU.
-- Plus aucun lot prévu : prochaine étape = vraies questions par Contenus (`contenus-v1`), puis « intègre la v1 » ; date de la liste officielle à remplir.
+- Aucun lot en cours. Contenus prévoit une v2 (environ 117 questions de la liste officielle pas encore couvertes).
 - 2 écarts du lot 1 en attente de réponse (score de série en bleu, compteur « 2 / 10 ») : sans « Oui », les retirer. Le 3e (Entraînement en bleu) est caduc : l'Examen blanc a repris le bouton bleu en 1.1.
 - Dépôt public et Pages activés par Clément le 13 déc. (le proxy de la session bloque github.io : tester en local).
 
 ## Commit publié
-- v1.0 : 982ce2c ; v1.1 : 56c1488 ; v1.2 : voir le commit « Lot 4 » (passation dans le même commit)
+- v1.0 : 982ce2c ; v1.1 : 56c1488 ; v1.2 : f6f32c9 ; v1.3 : voir le commit « Intégration contenus-v1 » (passation dans le même commit)

@@ -2,12 +2,13 @@
    Aucun texte en dur : tous les textes viennent de contenus/fr.json (clé → texte). */
 'use strict';
 
-const VERSION = '1.2';
-const DATE_VERSION = '13/12/2026';
+const VERSION = '1.3';
+const DATE_VERSION = '14/12/2026';
 const CLE_PROGRESSION = 'natq.progression';
 const TAILLE_SERIE = 10;
 const TAILLE_EXAMEN = 40;
 const SEUIL_EXAMEN = 32;               // sur 40
+const SITUATIONS_EXAMEN = 12;          // mises en situation par examen, comme le vrai (le reste : questions de connaissance)
 const DUREE_EXAMEN = 45 * 60 * 1000;   // 45 min
 const ALERTE_TEMPS = 5 * 60 * 1000;    // minuteur en orange sous 5 min
 const ALERTE_SAUVEGARDE_JOURS = 30;     // rappel si la dernière sauvegarde a plus de 30 jours (bible)
@@ -56,6 +57,8 @@ function icone(chemins, couleur, taille) {
   for (const d of chemins) { const p = document.createElementNS(SVG_NS, 'path'); p.setAttribute('d', d); s.appendChild(p); }
   return s;
 }
+// Trait d'union insécable dans les libellés : un mot comme « qu'est-ce » n'est jamais coupé au trait d'union.
+function insecable(texte) { return String(texte).replace(/(\p{L})-(\p{L})/gu, '$1\u2011$2'); }
 const ICONE_CHEVRON = ['M9 6l6 6-6 6'];
 const ICONE_JUSTE = ['M5 12l5 5 9-10'];
 const ICONE_FAUX = ['M6 6l12 12', 'M18 6L6 18'];
@@ -157,6 +160,17 @@ function suivante() {
 /* ---------- examen blanc ---------- */
 let minuteur = null;
 function tailleExamen() { return Math.min(TAILLE_EXAMEN, questionsQcm().length); }
+// Tirage comme le vrai examen : 12 mises en situation et 28 autres questions (complété si l'une des deux listes manque).
+function tirageExamen() {
+  const total = tailleExamen();
+  const situations = melanger(questionsQcm().filter(q => q.situation));
+  const autres = melanger(questionsQcm().filter(q => !q.situation));
+  const nbSituations = Math.min(situations.length, SITUATIONS_EXAMEN, total);
+  const nbAutres = Math.min(autres.length, total - nbSituations);
+  const tirage = situations.slice(0, nbSituations).concat(autres.slice(0, nbAutres));
+  tirage.push(...situations.slice(nbSituations, nbSituations + total - tirage.length));
+  return melanger(tirage);
+}
 function seuil(total) { return Math.ceil(total * SEUIL_EXAMEN / TAILLE_EXAMEN); }
 function estReussi(bonnes, total) { return total > 0 && bonnes >= seuil(total); }
 function formatDuree(ms) {
@@ -169,7 +183,7 @@ function formatMinuteur(ms) {
   return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 }
 function demarrerExamen(debut, fin) {
-  const items = melanger(questionsQcm()).slice(0, tailleExamen()).map(q => ({ q, ordre: melanger(q.choix.map((_, i) => i)), reponse: null }));
+  const items = tirageExamen().map(q => ({ q, ordre: melanger(q.choix.map((_, i) => i)), reponse: null }));
   const d = typeof debut === 'number' ? debut : Date.now();
   etat = { ecran: 'examen', examen: { items, file: items.map((_, i) => i), pos: 0, choisi: null, debut: d, fin: typeof fin === 'number' ? fin : d + DUREE_EXAMEN, quitter: false } };
   lancerMinuteur();
@@ -229,7 +243,7 @@ function ecranExamen() {
   const choix = item.ordre.map((iChoix, pos) => el('button', {
     class: 'choix', 'data-pos': String(pos), 'aria-pressed': pos === ex.choisi ? 'true' : 'false',
     onclick: () => { ex.choisi = pos; afficher(); }
-  }, [el('span', {}, q.choix[iChoix])]));
+  }, [el('span', {}, insecable(q.choix[iChoix]))]));
   const barre = ex.quitter
     ? el('div', { class: 'barre confirmation' }, [
         el('span', { class: 'aide' }, t('examen.quitter.question')),
@@ -252,7 +266,7 @@ function ecranExamen() {
         ]),
         el('div', { class: 'jauge', 'aria-hidden': 'true' }, el('div', { style: 'width:' + Math.round(100 * repondues / ex.items.length) + '%' }))
       ]),
-      el('p', { class: 'question', id: 'question', 'data-id': q.id }, q.question),
+      el('p', { class: 'question', id: 'question', 'data-id': q.id }, insecable(q.question)),
       ...choix,
       el('p', { class: 'aide' }, t('examen.aide'))
     ]),
@@ -320,7 +334,7 @@ function ecranEntretien() {
         el('div', { class: 'ligne' }, [el('span', {}, t('entretien.titre')), el('span', { class: 'compteur', id: 'compteur' }, t('question.progression', { n: e.i + 1, total: e.items.length }))]),
         el('div', { class: 'jauge', 'aria-hidden': 'true' }, el('div', { style: 'width:' + Math.round(100 * (e.i + 1) / e.items.length) + '%' }))
       ]),
-      el('p', { class: 'question', id: 'question', 'data-id': q.id }, q.question),
+      el('p', { class: 'question', id: 'question', 'data-id': q.id }, insecable(q.question)),
       el('p', { class: 'aide' }, t('entretien.aide')),
       e.conseil
         ? el('div', { class: 'explication', id: 'conseil' }, [el('span', { class: 'verdict' }, t('entretien.conseil')), el('p', {}, q.conseil), el('p', { class: 'aide' }, t('correction.source', { source: texteSource(q.source) }))])
@@ -511,7 +525,7 @@ function ecranQuestion() {
     return el('button', {
       class: classe, 'data-pos': String(pos), 'aria-pressed': !s.valide && pos === s.choisi ? 'true' : 'false', disabled: s.valide,
       onclick: () => { s.choisi = pos; afficher(); }
-    }, [el('span', {}, q.choix[iChoix]), marque]);
+    }, [el('span', {}, insecable(q.choix[iChoix])), marque]);
   });
   const correction = s.valide ? el('div', { class: 'explication', id: 'explication' }, [
     el('span', { class: 'verdict' }, juste ? t('correction.bravo') : t('correction.rate')),
@@ -531,7 +545,7 @@ function ecranQuestion() {
         ]),
         el('div', { class: 'jauge', 'aria-hidden': 'true' }, el('div', { style: 'width:' + Math.round(100 * (s.i + (s.valide ? 1 : 0)) / s.items.length) + '%' }))
       ]),
-      el('p', { class: 'question', id: 'question', 'data-id': q.id }, q.question),
+      el('p', { class: 'question', id: 'question', 'data-id': q.id }, insecable(q.question)),
       ...boutons,
       correction
     ]),

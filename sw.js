@@ -1,5 +1,5 @@
 /* Cache hors ligne : réseau d'abord, cache si pas de réseau. Changer VERSION_CACHE à chaque publication. */
-const VERSION_CACHE = 'natq-1.2';
+const VERSION_CACHE = 'natq-1.3';
 const FICHIERS = [
   './', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'contenus/fr.json', 'contenus/provisoire.json', 'contenus/questions.json', 'donnees/questions-test.json',

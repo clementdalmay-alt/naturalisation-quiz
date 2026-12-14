@@ -2,6 +2,16 @@
 
 Versions publiées de l'appli, la plus récente en haut.
 
+## 1.3 · 14/12/2026
+
+- Contenus v1 intégrés : 160 QCM et 15 questions d'entretien tirés du livret (mai 2026) et de la liste officielle (12 décembre 2025) ; textes relus par Contenus. Le bandeau « Questions de test » disparaît.
+- D2 : `contenus/provisoire.json` vidé (les 58 clés sont dans `fr.json`).
+- D3 : l'examen blanc tire 12 mises en situation et 28 autres questions, comme le vrai examen.
+- D1 : les tests du parcours tournent sur les 12 questions TEST (liste de vraies questions vide dans le navigateur de test) ; nouveaux contrôles des vraies questions (pages du livret, mises en situation, entretien, examen 40/12/32).
+- D4 : libellés les plus longs (P1-07 : choix de 99 caractères, P3-03 : question de 149 caractères) vérifiés à 390 × 664 sans défilement, et à 360 px sans texte coupé.
+- Libellés : un mot avec trait d'union (« qu'est-ce ») n'est plus coupé en fin de ligne.
+- Tests : 3465 vérifications au vert.
+
 ## 1.2 · 13/12/2026
 
 - Lot 4 : questions d'entretien (vouvoiement, conseil à ouvrir) ; écran Sauvegarde (bouton en haut de l'accueil) : Sauvegarder (fichier complet, partage sur téléphone), Restaurer tout ou rien (fichier étranger, plus récent ou abîmé refusé sans rien changer), « Revenir à avant », date de dernière sauvegarde, rappel sur l'accueil au-delà de 30 jours, « Vérifier la base » (liste les anomalies sans rien modifier).
