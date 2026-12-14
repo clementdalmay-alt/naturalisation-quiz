@@ -27,7 +27,7 @@ Mis à jour : 2026-12-14
 ## Prochain travail
 - Planche : https://claude.ai/artifact/DwSgKGmyHnbLiVznb2LUkU.
 - Aucun lot en cours. Contenus prévoit une v2 (environ 117 questions de la liste officielle pas encore couvertes).
-- 2 écarts du lot 1 en attente de réponse (score de série en bleu, compteur « 2 / 10 ») : sans « Oui », les retirer. Le 3e (Entraînement en bleu) est caduc : l'Examen blanc a repris le bouton bleu en 1.1.
+- Écarts du lot 1 validés par Clément le 14 déc. (score de série en bleu, compteur « 2 / 10 ») ; le 3e était caduc.
 - Dépôt public et Pages activés par Clément le 13 déc. (le proxy de la session bloque github.io : tester en local).
 
 ## Commit publié
