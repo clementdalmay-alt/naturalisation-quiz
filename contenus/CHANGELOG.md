@@ -2,6 +2,23 @@
 
 Versions des textes et des questions, rédigées par la conversation Contenus. La plus récente en haut.
 
+## contenus-v2 · 19/12/2026
+
+Partie de `main` au commit a01a055 (appli 1.3).
+
+**Questions (`contenus/questions.json`)** : 292 questions (277 QCM et 15 questions d'entretien), soit 117 QCM de plus. Les 175 questions de la v1 ne changent pas, et leurs identifiants restent les mêmes, ce qui garde la progression.
+- **Toute la liste officielle est couverte** : chacune des 259 questions de la liste du 12 décembre 2025 a au moins un QCM. Il y en avait 142 dans la v1.
+- Nouveaux QCM par partie : partie 1 · 15 (P1-29 à P1-43) ; partie 2 · 23 (P2-35 à P2-57) ; partie 3 · 20 (P3-29 à P3-48) ; partie 4 · 36 (P4-46 à P4-81) ; partie 5 · 23 (P5-26 à P5-48).
+- 112 nouveaux QCM tirent leur réponse du livret, avec la page citée.
+- 5 questions de la liste ne sont pas traitées par le livret : P2-57 (élection du maire), P3-47 (droit de grève), P3-48 (carte d'identité), P4-81 (élection du Président au suffrage direct) et P5-48 (travail non déclaré). Leur source est `{"type":"liste","numero":N}`, et leur explication nomme la source officielle (vie-publique.fr ou service-public.fr). Choix de Clément le 19/12/2026 à 18:38 UTC.
+- Total par partie (QCM) : 43 · 57 · 48 · 81 · 48.
+
+**Textes (`contenus/fr.json`)** : pas de changement.
+
+**Demandes au Chantier**
+- D1 · Tests : `tests/run.mjs` (ligne 72) exige une page du livret pour toutes les vraies questions. Il faut accepter aussi la source `liste` (avec `numero`), que l'appli sait déjà afficher (`source.liste`). Sans cela, il y a 5 échecs (P2-57, P3-47, P3-48, P4-81, P5-48). Les 4 981 autres vérifications passent.
+- D2 · Affichage : rien de plus long qu’en v1 (question la plus longue : 149 caractères ; choix le plus long : 99 caractères). Pas de nouvelle vérification à 390 px nécessaire.
+
 ## contenus-v1 · 13/12/2026
 
 Partie de `main` au commit f6f32c9 (appli 1.2).
