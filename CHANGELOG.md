@@ -2,6 +2,14 @@
 
 Versions publiées de l'appli, la plus récente en haut.
 
+## 1.4 · 19/12/2026
+
+- Contenus v2 intégrés : 277 QCM et 15 questions d'entretien ; les 259 questions de la liste officielle sont couvertes. 5 réponses hors livret (P2-57, P3-47, P3-48, P4-81, P5-48) citent la liste officielle (n°) et leur source (vie-publique.fr ou service-public.fr).
+- D1 : les tests acceptent une source « liste » avec un numéro de 1 à 259 et exigent alors que l'explication nomme la source officielle.
+- D2 : aucun contrôle de longueur en plus (libellés les plus longs déjà vérifiés).
+- Nouveau contrôle : la correction d'une question hors livret affiche « Liste officielle des questions, n° … » sans défilement à 390 × 664.
+- Tests : 5000 vérifications au vert. Sauvegarde d'avant intégration : branche `sauvegarde-v1.3`.
+
 ## 1.3 · 14/12/2026
 
 - Contenus v1 intégrés : 160 QCM et 15 questions d'entretien tirés du livret (mai 2026) et de la liste officielle (12 décembre 2025) ; textes relus par Contenus. Le bandeau « Questions de test » disparaît.

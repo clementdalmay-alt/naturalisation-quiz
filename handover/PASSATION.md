@@ -1,11 +1,12 @@
 # Passation — Chantier
 
-Mis à jour : 2026-12-14
+Mis à jour : 2026-12-19
 
 ## État
+- v1.4 publiée sur `main` le 19/12/2026 : contenus-v2 intégrés (277 QCM + 15 entretien, liste officielle couverte 259/259 ; 5 questions hors livret à source « liste »). D1 (tests) fait, D2 sans objet. Tests au vert (5000 vérifications). Sauvegarde d'avant intégration : branche `sauvegarde-v1.3`.
 - v1.3 publiée sur `main` (GitHub Pages) le 14/12/2026 : contenus-v1 intégrés (175 vraies questions), demandes D1 à D4 faites. Tests au vert (`npm test`, 3465 vérifications). Sauvegarde d'avant intégration : branche `sauvegarde-v1.2`.
 - Tests : les parcours détaillés tournent en mode TEST (route Playwright qui sert une liste de vraies questions vide) ; un bloc « vraies questions » vérifie l'appli réelle.
-- Textes : `contenus/fr.json` et `contenus/questions.json` = Contenus (contenus-v1, 114 clés) ; `contenus/provisoire.json` vide (Chantier) ; `contenus/CHANGELOG.md` = Contenus.
+- Textes : `contenus/fr.json` et `contenus/questions.json` = Contenus (contenus-v2 ; fr.json inchangé depuis la v1) ; `contenus/provisoire.json` vide (Chantier) ; `contenus/CHANGELOG.md` = Contenus.
 - Sauvegarde : fichier JSON {appli, format:1, version, date, progression} ; clés locales `natq.derniereSauvegarde`, `natq.progression.avant`.
 - Codes de test : constante CODES dans app.js ; double tap sur la version ou `?code=` ; progression de test en sessionStorage (`natq.test.progression`).
 - Structure : `index.html`, `styles.css`, `app.js` (aucun texte en dur), `sw.js` (cache, nom = natq-VERSION), `manifest.webmanifest`, `icones/`, `contenus/` (Contenus), `donnees/questions-test.json`, `tests/run.mjs`.
@@ -26,9 +27,9 @@ Mis à jour : 2026-12-14
 
 ## Prochain travail
 - Planche : https://claude.ai/artifact/DwSgKGmyHnbLiVznb2LUkU.
-- Aucun lot en cours. Contenus prévoit une v2 (environ 117 questions de la liste officielle pas encore couvertes).
+- Aucun lot en cours. a-traiter.md vide.
 - Écarts du lot 1 validés par Clément le 14 déc. (score de série en bleu, compteur « 2 / 10 ») ; le 3e était caduc.
 - Dépôt public et Pages activés par Clément le 13 déc. (le proxy de la session bloque github.io : tester en local).
 
 ## Commit publié
-- v1.0 : 982ce2c ; v1.1 : 56c1488 ; v1.2 : f6f32c9 ; v1.3 : voir le commit « Intégration contenus-v1 » (passation dans le même commit)
+- v1.0 : 982ce2c ; v1.1 : 56c1488 ; v1.2 : f6f32c9 ; v1.3 : 7c2a862 ; v1.4 : voir le commit « Intégration contenus-v2 » (passation dans le même commit)

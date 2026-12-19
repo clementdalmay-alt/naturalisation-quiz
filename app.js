@@ -2,8 +2,8 @@
    Aucun texte en dur : tous les textes viennent de contenus/fr.json (clé → texte). */
 'use strict';
 
-const VERSION = '1.3';
-const DATE_VERSION = '14/12/2026';
+const VERSION = '1.4';
+const DATE_VERSION = '19/12/2026';
 const CLE_PROGRESSION = 'natq.progression';
 const TAILLE_SERIE = 10;
 const TAILLE_EXAMEN = 40;

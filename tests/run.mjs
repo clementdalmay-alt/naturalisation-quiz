@@ -69,7 +69,10 @@ if (vraies.questions.length) {
     if ('situation' in q) verifier(typeof q.situation === 'boolean', `questions ${q.id} : « situation » doit valoir true ou false`);
     if ('liste' in q) verifier(Number.isInteger(q.liste) && q.liste >= 1, `questions ${q.id} : rang « liste » invalide`);
     if (q.type === 'entretien') verifier(typeof q.conseil === 'string' && q.conseil.length > 0, `questions ${q.id} : conseil manquant`);
-    verifier(q.source && q.source.type === 'livret' && q.source.page >= 1 && q.source.page <= 83, `questions ${q.id} : page du livret hors des 83 pages`);
+    if (q.source && q.source.type === 'livret') verifier(q.source.page >= 1 && q.source.page <= 83, `questions ${q.id} : page du livret hors des 83 pages`);
+    else verifier(q.source && q.source.type === 'liste' && q.source.numero >= 1 && q.source.numero <= 259, `questions ${q.id} : source « liste » sans numéro valide (1 à 259)`);
+    // Une réponse qui ne vient pas du livret nomme sa source officielle dans l'explication
+    if (q.type === 'qcm' && q.source && q.source.type === 'liste') verifier(/vie-publique\.fr|service-public\.fr/.test(q.explication), `questions ${q.id} : explication sans source officielle nommée`);
   }
   verifier(typeof vraies.liste === 'string' && !vraies.liste.includes('['), 'date de la liste officielle renseignée');
 }
@@ -503,6 +506,19 @@ if (vraies.questions.length) {
   await audit(p, 'entretien, vraie question');
   verifier(errs.length === 0, `vraies questions : erreurs ${errs.join(' | ')}`);
   await ctx.close();
+  // Question hors livret : la correction cite la liste officielle
+  const horsLivret = vraies.questions.find(q => q.type === 'qcm' && q.source.type === 'liste');
+  if (horsLivret) {
+    const c = await contexteQuestions({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true }, [horsLivret]);
+    const { page: pl } = await ouvrir(c, 1);
+    await pl.tap('#carte-entrainement'); await pl.tap('#bouton-melanger');
+    await pl.waitForSelector('#question'); await pl.tap('.choix[data-pos="0"]'); await pl.tap('#bouton-valider');
+    const attendu = textes['correction.source'].replace('{source}', textes['source.liste'].replace('{numero}', horsLivret.source.numero));
+    verifier((await pl.textContent('#explication')).includes(attendu), `question hors livret ${horsLivret.id} : source « liste officielle » affichée`);
+    await audit(pl, `correction hors livret ${horsLivret.id}`, { defilementPermis: true });
+    await pl.screenshot({ path: join(CAPTURES, `13-hors-livret-${horsLivret.id}.png`) });
+    await c.close();
+  }
   // D4 : libellés les plus longs, à 390 × 664 et à 360 × 640
   const plusLongue = qcmVraies.reduce((a, q) => q.question.length > a.question.length ? q : a);
   const choixLong = qcmVraies.reduce((a, q) => Math.max(...q.choix.map(c => c.length)) > Math.max(...a.choix.map(c => c.length)) ? q : a);
